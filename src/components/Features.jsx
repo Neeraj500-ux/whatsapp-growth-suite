@@ -286,7 +286,7 @@ export default function Features() {
 
           <h2 className="mt-4 text-[28px] font-extrabold leading-[1.18] sm:text-4xl lg:text-[44px]">
             Everything Your Business Needs.{' '}
-            <span className="relative inline-block bg-gradient-to-r from-orange-500 to-amber-400 bg-clip-text text-transparent">
+            <span className="relative inline-block bg-gradient-to-r from-orange-500 to-amber-400 bg-clip-text text-transparent lg:mt-2">
               All in One Place.
               <svg
                 viewBox="0 0 300 12"
