@@ -9,6 +9,7 @@ import {
   Sparkles,
   Star,
 } from 'lucide-react'
+import { openLeadForm } from '../leadForm'
 
 const plans = [
   {
@@ -281,14 +282,15 @@ function PlanCard({ plan, index }) {
 
           {/* mt-auto pins the button to the bottom so all cards line up */}
           <div className="mt-auto pt-5">
-            <a
-              href="#cta"
+            <button
+              type="button"
+              onClick={openLeadForm}
               className={`flex min-h-[48px] w-full items-center justify-center text-center ${
                 featured ? 'btn-primary' : 'btn-outline'
               }`}
             >
               Get Started
-            </a>
+            </button>
           </div>
         </div>
       </article>
@@ -332,8 +334,9 @@ function HelpBanner() {
             Talk to our team and we'll help you pick the right one.
           </p>
 
-          <a
-            href="#cta"
+          <button
+            type="button"
+            onClick={openLeadForm}
             className="group relative mt-5 inline-flex min-h-[48px] w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-yellow-300 px-7 py-3 text-[15px] font-extrabold text-brand-dark shadow-lg shadow-black/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-yellow-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:w-auto"
           >
             <span
@@ -346,7 +349,7 @@ function HelpBanner() {
               className="relative transition-transform duration-300 group-hover:translate-x-0.5 motion-reduce:transition-none"
               aria-hidden="true"
             />
-          </a>
+          </button>
         </div>
 
         {/* Live chat preview (decorative) */}

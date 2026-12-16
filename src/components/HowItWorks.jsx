@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, BarChart3, Bot, ChevronRight, Filter, MessageCircle, Sparkles } from 'lucide-react'
+import { openLeadForm } from '../leadForm'
 
 const steps = [
   {
@@ -280,8 +281,9 @@ export default function HowItWorks() {
               Ready to put your WhatsApp on autopilot?
             </p>
 
-            <a
-              href="#pricing"
+            <button
+              type="button"
+              onClick={openLeadForm}
               className="group relative inline-flex min-h-[48px] w-full max-w-xs items-center justify-center gap-3 overflow-hidden rounded-full bg-gradient-to-r from-brand-dark via-brand to-brand-dark bg-[length:200%_100%] py-3 pl-7 pr-3 text-[15px] font-extrabold text-white shadow-lg shadow-brand/30 transition-all duration-500 hover:-translate-y-0.5 hover:bg-right hover:shadow-xl hover:shadow-brand/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:w-auto sm:max-w-none"
             >
               <span
@@ -292,7 +294,7 @@ export default function HowItWorks() {
               <span className="relative grid h-8 w-8 place-items-center rounded-full bg-white text-brand-dark transition-transform duration-300 group-hover:translate-x-0.5 motion-reduce:transition-none">
                 <ArrowRight size={17} aria-hidden="true" />
               </span>
-            </a>
+            </button>
           </div>
         </Reveal>
       </div>

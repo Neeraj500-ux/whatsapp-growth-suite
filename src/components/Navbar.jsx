@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react'
 import Logo from './Logo'
+import { openLeadForm } from '../leadForm'
 
 export default function Navbar() {
   return (
@@ -7,7 +8,7 @@ export default function Navbar() {
       <div className="container-x flex h-[68px] items-center justify-between">
         <Logo />
         <div className="flex items-center gap-3">
-          <a href="#pricing" className="btn-primary !px-5 !py-2.5 text-sm">Get Started <ArrowRight size={16} /></a>
+          <button type="button" onClick={openLeadForm} className="btn-primary !px-5 !py-2.5 text-sm">Get Started <ArrowRight size={16} /></button>
         </div>
       </div>
     </header>

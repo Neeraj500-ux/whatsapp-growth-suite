@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, ChevronDown, MessageCircleQuestion, Sparkles } from 'lucide-react'
+import { openLeadForm } from '../leadForm'
 
 const faqs = [
   {
@@ -185,8 +186,9 @@ function HelpCard({ className = '' }) {
         Can't find your answer here? Talk to our team and we'll help.
       </p>
 
-      <a
-        href="#cta"
+      <button
+        type="button"
+        onClick={openLeadForm}
         className="group relative mt-4 inline-flex min-h-[48px] w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-brand-dark to-brand px-6 py-3 text-[15px] font-extrabold text-white shadow-lg shadow-brand/30 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:w-auto"
       >
         <span
@@ -199,7 +201,7 @@ function HelpCard({ className = '' }) {
           className="relative transition-transform duration-300 group-hover:translate-x-0.5 motion-reduce:transition-none"
           aria-hidden="true"
         />
-      </a>
+      </button>
     </div>
   )
 }
