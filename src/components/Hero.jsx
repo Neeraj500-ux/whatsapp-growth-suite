@@ -1,14 +1,12 @@
 import {
   ArrowRight,
   ArrowUpRight,
-  BarChart3,
   CheckCheck,
   Clock,
   MousePointerClick,
   Sparkles,
   TrendingUp,
-  UserRound,
-  Zap
+  Zap,
 } from 'lucide-react'
 import Robot from './Robot'
 
@@ -29,29 +27,71 @@ function WhatsAppIcon({ size = 24, className = '' }) {
   )
 }
 
-const points = [
-  { icon: Zap, label: 'Automate & Save Time' },
-  { icon: UserRound, label: 'Capture More Leads' },
-  { icon: BarChart3, label: 'Grow Your Sales' }
-]
-
+/* Assurance items: each icon has its own small "live" motion
+   (click = pointer taps, tick = clock wiggles, ping = pulse ring). */
 const assurances = [
-  { icon: MousePointerClick, label: 'No coding needed', tone: 'bg-brand-light text-brand' },
-  { icon: Clock, label: 'Quick setup', tone: 'bg-amber-100 text-orange-600' },
-  { icon: WhatsAppIcon, label: 'Works with WhatsApp Business', tone: 'bg-[#25D366]/15 text-[#128C7E]' }
+  {
+    icon: MousePointerClick,
+    label: 'No coding needed',
+    short: 'No coding needed',
+    tone: 'bg-gradient-to-br from-brand-light to-white text-brand ring-brand/20',
+    motion: 'click',
+  },
+  {
+    icon: Clock,
+    label: 'Quick setup',
+    short: 'Quick setup',
+    tone: 'bg-gradient-to-br from-amber-100 to-amber-50 text-orange-600 ring-amber-200',
+    motion: 'tick',
+  },
+  {
+    icon: WhatsAppIcon,
+    label: 'Works with WhatsApp Business',
+    short: 'WhatsApp Business',
+    tone: 'bg-gradient-to-br from-[#25D366]/25 to-[#25D366]/5 text-[#128C7E] ring-[#25D366]/30',
+    motion: 'ping',
+  },
 ]
 
 const nav = ['Dashboard', 'Leads', 'Automations', 'Campaigns', 'Reports']
 
+/* Small self-contained keyframes for the assurance pills.
+   They switch off for people who prefer reduced motion. */
+const css = `
+@keyframes hr-pill-in { from { opacity: 0; transform: translateY(10px) scale(.97) } to { opacity: 1; transform: none } }
+@keyframes hr-click   { 0%,55%,100% { transform: translate(0,0) scale(1) } 68% { transform: translate(1.5px,1.5px) scale(.82) } 80% { transform: translate(0,0) scale(1.08) } }
+@keyframes hr-tick    { 0%,100% { transform: rotate(0) } 25% { transform: rotate(-14deg) } 75% { transform: rotate(14deg) } }
+@keyframes hr-ping    { 0% { transform: scale(1); opacity: .55 } 80%,100% { transform: scale(1.8); opacity: 0 } }
+
+/* Mobile heading: exactly 2 lines. !important so global h1 styles can't override it */
+h1.hr-h1 { font-size: clamp(20px, 7vw, 34px) !important; line-height: 1.2 !important; }
+h1.hr-h1 .hr-l { display: block; white-space: nowrap; }
+@media (min-width: 640px) {
+  h1.hr-h1 { font-size: 3rem !important; line-height: 1.12 !important; }
+  h1.hr-h1 .hr-l { white-space: normal; }
+}
+@media (min-width: 1024px) { h1.hr-h1 { font-size: 56px !important; } }
+
+.hr-pill  { animation: hr-pill-in .6s ease-out both }
+.hr-click { animation: hr-click 2.6s ease-in-out infinite }
+.hr-tick  { animation: hr-tick 2.6s ease-in-out infinite }
+.hr-ping  { animation: hr-ping 2.2s cubic-bezier(0,0,.2,1) infinite }
+
+@media (prefers-reduced-motion: reduce) {
+  .hr-pill, .hr-click, .hr-tick, .hr-ping { animation: none !important }
+  .hr-ping { display: none }
+}
+`
+
 function Dashboard() {
   return (
-    <div className="relative rounded-2xl border-[4px] border-brand/30 bg-white p-2.5 shadow-card sm:border-[6px] sm:p-3 sm:pb-16">
+    <div className="relative rounded-2xl border-[3px] border-brand/30 bg-white p-2 pb-7 shadow-card sm:border-[6px] sm:p-3 sm:pb-16">
       {/* window top bar */}
-      <div className="mb-3 flex items-center gap-1.5">
-        <span className="h-2 w-2 rounded-full bg-brand/25" />
-        <span className="h-2 w-2 rounded-full bg-brand/25" />
-        <span className="h-2 w-2 rounded-full bg-brand/25" />
-        <span className="ml-3 flex h-4 max-w-[150px] flex-1 items-center rounded-full bg-brand/[0.07] px-2 text-[8px] font-semibold text-ink/40">
+      <div className="mb-2 flex items-center gap-1.5 sm:mb-3">
+        <span className="h-1.5 w-1.5 rounded-full bg-brand/25 sm:h-2 sm:w-2" />
+        <span className="h-1.5 w-1.5 rounded-full bg-brand/25 sm:h-2 sm:w-2" />
+        <span className="h-1.5 w-1.5 rounded-full bg-brand/25 sm:h-2 sm:w-2" />
+        <span className="ml-2 flex h-3.5 max-w-[130px] flex-1 items-center rounded-full bg-brand/[0.07] px-2 text-[7px] font-semibold text-ink/40 sm:ml-3 sm:h-4 sm:max-w-[150px] sm:text-[8px]">
           app.yourbusiness.com
         </span>
       </div>
@@ -83,20 +123,20 @@ function Dashboard() {
 
         {/* content */}
         <div className="min-w-0 flex-1">
-          <div className="grid grid-cols-2 gap-2">
-            <div className="rounded-lg border border-brand/15 p-2">
-              <p className="text-[10px] text-ink/70">Total Leads</p>
-              <p className="text-lg font-extrabold sm:text-xl">1,248</p>
-              <p className="text-[10px] font-bold text-green-600">↑ +18%</p>
+          <div className="grid grid-cols-2 gap-1.5 sm:gap-2">
+            <div className="rounded-lg border border-brand/15 px-2 py-1.5 sm:p-2">
+              <p className="text-[9px] text-ink/70 sm:text-[10px]">Total Leads</p>
+              <p className="text-base font-extrabold leading-tight sm:text-xl">1,248</p>
+              <p className="text-[9px] font-bold text-green-600 sm:text-[10px]">↑ +18%</p>
             </div>
-            <div className="rounded-lg border border-brand/15 p-2">
-              <p className="text-[10px] text-ink/70">Conversion</p>
-              <p className="text-lg font-extrabold sm:text-xl">42%</p>
-              <p className="text-[10px] font-bold text-green-600">↑ +12%</p>
+            <div className="rounded-lg border border-brand/15 px-2 py-1.5 sm:p-2">
+              <p className="text-[9px] text-ink/70 sm:text-[10px]">Conversion</p>
+              <p className="text-base font-extrabold leading-tight sm:text-xl">42%</p>
+              <p className="text-[9px] font-bold text-green-600 sm:text-[10px]">↑ +12%</p>
             </div>
           </div>
 
-          <div className="mt-3 flex items-center justify-between gap-2 text-[10px] font-semibold text-ink/60">
+          <div className="mt-2 flex items-center justify-between gap-2 text-[9px] font-semibold text-ink/60 sm:mt-3 sm:text-[10px]">
             <span className="truncate">Leads this week</span>
             <span className="flex shrink-0 items-center gap-1.5">
               <span className="inline-flex items-center gap-1 rounded-full bg-green-50 px-1.5 py-0.5 font-bold text-green-600">
@@ -106,32 +146,85 @@ function Dashboard() {
             </span>
           </div>
 
-          <svg viewBox="0 0 240 90" className="mt-1 w-full" aria-hidden="true">
+          {/* viewBox is padded + overflow-visible so the highlight dot is never cut off.
+              Mobile uses a shorter crop (240x70) so the chart takes less height. */}
+          <svg
+            viewBox="-6 0 252 70"
+            className="mt-1 w-full overflow-visible sm:hidden"
+            aria-hidden="true"
+          >
             <defs>
-              <linearGradient id="heroGraph" x1="0" x2="0" y1="0" y2="1">
+              <linearGradient id="heroGraphM" x1="0" x2="0" y1="0" y2="1">
                 <stop offset="0" stopColor="rgb(124 58 237)" stopOpacity=".28" />
                 <stop offset="1" stopColor="rgb(124 58 237)" stopOpacity="0" />
               </linearGradient>
             </defs>
-            {/* grid lines */}
-            {[20, 45, 70].map((y) => (
-              <line key={y} x1="0" x2="240" y1={y} y2={y} stroke="rgb(124 58 237)" strokeOpacity=".1" strokeDasharray="3 4" />
+            {[22, 44].map((y) => (
+              <line
+                key={y}
+                x1="0"
+                x2="238"
+                y1={y}
+                y2={y}
+                stroke="rgb(124 58 237)"
+                strokeOpacity=".1"
+                strokeDasharray="3 4"
+              />
             ))}
             <path
-              d="M0 75 L30 62 L60 68 L90 45 L120 54 L150 34 L180 42 L210 17 L238 9 L238 90 L0 90Z"
-              fill="url(#heroGraph)"
+              d="M0 60 L30 50 L60 54 L90 36 L120 43 L150 27 L180 33 L210 14 L234 8 L234 70 L0 70Z"
+              fill="url(#heroGraphM)"
             />
             <path
-              d="M0 75 L30 62 L60 68 L90 45 L120 54 L150 34 L180 42 L210 17 L238 9"
+              d="M0 60 L30 50 L60 54 L90 36 L120 43 L150 27 L180 33 L210 14 L234 8"
               fill="none"
               stroke="rgb(124 58 237)"
               strokeWidth="3"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
-            {/* the one highlight point */}
-            <circle cx="238" cy="9" r="9" fill="rgb(250 204 21)" fillOpacity=".25" />
-            <circle cx="238" cy="9" r="5" fill="rgb(250 204 21)" stroke="rgb(249 115 22)" strokeWidth="2" />
+            <circle cx="234" cy="8" r="8" fill="rgb(250 204 21)" fillOpacity=".25" />
+            <circle cx="234" cy="8" r="4.5" fill="rgb(250 204 21)" stroke="rgb(249 115 22)" strokeWidth="2" />
+          </svg>
+
+          {/* Original chart for sm and up (dot clipping fixed too) */}
+          <svg
+            viewBox="-6 0 252 90"
+            className="mt-1 hidden w-full overflow-visible sm:block"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="heroGraph" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0" stopColor="rgb(124 58 237)" stopOpacity=".28" />
+                <stop offset="1" stopColor="rgb(124 58 237)" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+            {[20, 45, 70].map((y) => (
+              <line
+                key={y}
+                x1="0"
+                x2="238"
+                y1={y}
+                y2={y}
+                stroke="rgb(124 58 237)"
+                strokeOpacity=".1"
+                strokeDasharray="3 4"
+              />
+            ))}
+            <path
+              d="M0 75 L30 62 L60 68 L90 45 L120 54 L150 34 L180 42 L210 17 L234 9 L234 90 L0 90Z"
+              fill="url(#heroGraph)"
+            />
+            <path
+              d="M0 75 L30 62 L60 68 L90 45 L120 54 L150 34 L180 42 L210 17 L234 9"
+              fill="none"
+              stroke="rgb(124 58 237)"
+              strokeWidth="3"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <circle cx="234" cy="9" r="9" fill="rgb(250 204 21)" fillOpacity=".25" />
+            <circle cx="234" cy="9" r="5" fill="rgb(250 204 21)" stroke="rgb(249 115 22)" strokeWidth="2" />
           </svg>
         </div>
       </div>
@@ -142,19 +235,19 @@ function Dashboard() {
 function ChatCard() {
   return (
     <div className="overflow-hidden rounded-2xl border border-brand/15 bg-white shadow-card">
-      <div className="flex items-center gap-2.5 bg-[#075E54] px-3 py-2 text-white">
-        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#25D366] text-white">
-          <WhatsAppIcon size={18} />
+      <div className="flex items-center gap-2 bg-[#075E54] px-2.5 py-1.5 text-white sm:gap-2.5 sm:px-3 sm:py-2">
+        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#25D366] text-white sm:h-8 sm:w-8">
+          <WhatsAppIcon size={16} />
         </span>
         <div className="min-w-0 leading-tight">
-          <p className="truncate text-xs font-bold">Your Business</p>
-          <p className="flex items-center gap-1 text-[10px] text-white/80">
+          <p className="truncate text-[11px] font-bold sm:text-xs">Your Business</p>
+          <p className="flex items-center gap-1 text-[9px] text-white/80 sm:text-[10px]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#25D366]" /> Auto-reply on
           </p>
         </div>
       </div>
 
-      <div className="space-y-2 bg-[#ECE5DD] p-3 text-[11px] leading-snug text-ink sm:text-xs">
+      <div className="space-y-1.5 bg-[#ECE5DD] p-2.5 text-[10px] leading-snug text-ink sm:space-y-2 sm:p-3 sm:text-xs">
         <p className="max-w-[88%] rounded-lg rounded-tl-none bg-white px-2.5 py-1.5 shadow-sm">
           Hi! What are your prices? 👋
         </p>
@@ -177,15 +270,60 @@ function ChatCard() {
   )
 }
 
+/* ------------------------------------------------------------------ */
+/* Assurance bar: all three items always sit in ONE line.              */
+/* Mobile (< sm): one card split into 3 equal columns, each column =   */
+/*                icon tile on top + short label below.                */
+/* sm and up:     same card, each item = icon tile + label side by side*/
+/* ------------------------------------------------------------------ */
+function Assurances() {
+  return (
+    <ul className="mx-auto mt-6 flex w-full max-w-md items-stretch divide-x divide-brand/10 overflow-hidden rounded-2xl border border-brand/15 bg-white/85 shadow-card backdrop-blur sm:mt-7 sm:w-fit sm:max-w-full lg:mx-0">
+      {assurances.map(({ icon: Icon, label, short, tone, motion }, i) => (
+        <li
+          key={label}
+          style={{ animationDelay: `${0.3 + i * 0.12}s` }}
+          className="hr-pill group flex min-w-0 flex-1 flex-col items-center justify-start gap-1.5 px-1.5 py-3 text-center text-[11px] font-bold leading-tight text-ink/85 transition-colors duration-300 hover:bg-brand-light/50 active:bg-brand-light/70 motion-reduce:transition-none sm:flex-none sm:flex-row sm:justify-center sm:gap-2.5 sm:px-4 sm:py-2.5 sm:text-left sm:text-xs"
+        >
+          {/* Icon tile */}
+          <span
+            className={`relative grid h-9 w-9 shrink-0 place-items-center rounded-full shadow-sm ring-1 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:transform-none sm:h-8 sm:w-8 ${tone}`}
+          >
+            {motion === 'ping' && (
+              <span
+                className="hr-ping absolute inset-0 rounded-full bg-[#25D366]/40"
+                aria-hidden="true"
+              />
+            )}
+            <span
+              className={`relative inline-flex ${
+                motion === 'click' ? 'hr-click' : motion === 'tick' ? 'hr-tick' : ''
+              }`}
+            >
+              <Icon size={16} aria-hidden="true" />
+            </span>
+          </span>
+
+          {/* Short label on mobile, full label from sm up */}
+          <span className="min-w-0 sm:hidden">{short}</span>
+          <span className="hidden min-w-0 sm:inline">{label}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 export default function Hero() {
   return (
     <section className="relative overflow-hidden pb-12 pt-6 sm:pb-20 sm:pt-12 lg:pt-16">
+      <style>{css}</style>
+
       {/* soft background glows */}
       <div className="pointer-events-none absolute -right-24 top-0 h-72 w-72 rounded-full bg-brand/15 blur-3xl sm:-right-32 sm:h-[480px] sm:w-[480px]" />
       <div className="pointer-events-none absolute -left-24 bottom-0 h-56 w-56 rounded-full bg-[#25D366]/10 blur-3xl" />
       <div className="pointer-events-none absolute bottom-20 right-0 h-48 w-48 rounded-full bg-amber-300/20 blur-3xl" />
 
-      <div className="container-x relative grid items-center gap-12 sm:gap-14 lg:grid-cols-2 lg:gap-10">
+      <div className="container-x relative grid items-center gap-10 sm:gap-14 lg:grid-cols-2 lg:gap-10">
         {/* ============ Left content ============ */}
         <div className="text-center lg:text-left">
           <span className="inline-flex max-w-full items-center gap-1.5 rounded-lg bg-brand-light px-2.5 py-1.5 text-[10px] font-extrabold tracking-wide text-brand-dark sm:px-3 sm:text-xs">
@@ -193,10 +331,38 @@ export default function Hero() {
             THE SMARTER WAY TO GROW YOUR BUSINESS
           </span>
 
-          <h1 className="mt-4 text-[32px] font-extrabold leading-[1.15] sm:mt-5 sm:text-5xl sm:leading-[1.12] lg:text-[56px]">
-            Turn WhatsApp Into Your Business{' '}
-            <span className="relative inline-block bg-gradient-to-r from-orange-500 to-amber-400 bg-clip-text text-transparent">
-              Crewflow  Engine.
+          <h1 className="hr-h1 mt-4 font-extrabold sm:mt-5">
+            <span className="hr-l">
+              Make WhatsApp<span className="sm:hidden"> Your</span>
+            </span>
+            <span className="hr-l">
+              <span className="hidden sm:inline">Your{' '}</span>
+              <span className="relative inline-block bg-gradient-to-r from-orange-500 to-amber-400 bg-clip-text text-transparent">
+                Ultimate<span className="sm:hidden"> Sales Machine.</span>
+                <svg
+                  viewBox="0 0 300 12"
+                  preserveAspectRatio="none"
+                  className="absolute -bottom-1 left-0 h-2 w-full sm:hidden"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M2 9 C75 2, 150 2, 225 7 S275 9, 298 3"
+                    fill="none"
+                    stroke="url(#mobile-underline-gradient)"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                  />
+                  <defs>
+                    <linearGradient id="mobile-underline-gradient" x1="0" x2="1">
+                      <stop offset="0%" stopColor="#f97316" />
+                      <stop offset="100%" stopColor="#fbbf24" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </span>
+            </span>
+            <span className="relative hidden bg-gradient-to-r from-orange-500 to-amber-400 bg-clip-text text-transparent sm:inline-block">
+              Sales Machine.
               <svg
                 viewBox="0 0 300 12"
                 preserveAspectRatio="none"
@@ -204,26 +370,32 @@ export default function Hero() {
                 aria-hidden="true"
               >
                 <path
-                  d="M2 8 Q75 0 150 6 T298 4"
+                  d="M2 9 C75 2, 150 2, 225 7 S275 9, 298 3"
                   fill="none"
-                  stroke="rgb(250 204 21)"
-                  strokeWidth="4"
+                  stroke="url(#underline-gradient)"
+                  strokeWidth="3"
                   strokeLinecap="round"
                 />
+                <defs>
+                  <linearGradient id="underline-gradient" x1="0" x2="1">
+                    <stop offset="0%" stopColor="#f97316" />
+                    <stop offset="100%" stopColor="#fbbf24" />
+                  </linearGradient>
+                </defs>
               </svg>
             </span>
           </h1>
 
           <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-ink/80 sm:mt-6 sm:text-lg lg:mx-0">
-            Automate conversations, capture leads, manage customers and close more sales — all from one powerful
-            WhatsApp platform.
+            Automate Conversations, Capture Leads, Manage Customers And Close More Sales — All From
+            One Powerful WhatsApp Platform.
           </p>
 
           {/* Buttons */}
           <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:justify-center lg:justify-start">
             <a
               href="#pricing"
-              className="group relative inline-flex w-full items-center justify-center gap-3 overflow-hidden rounded-full bg-gradient-to-r from-brand-dark via-brand to-brand-dark bg-[length:200%_100%] py-3 pl-7 pr-3 text-[15px] font-extrabold text-white shadow-lg shadow-brand/30 transition-all duration-500 hover:-translate-y-0.5 hover:bg-right hover:shadow-xl hover:shadow-brand/40 active:translate-y-0 sm:w-auto sm:py-3.5 sm:pr-3.5 sm:text-base"
+              className="group relative inline-flex min-h-[48px] w-full items-center justify-center gap-3 overflow-hidden rounded-full bg-gradient-to-r from-brand-dark via-brand to-brand-dark bg-[length:200%_100%] py-3 pl-7 pr-3 text-[15px] font-extrabold text-white shadow-lg shadow-brand/30 transition-all duration-500 hover:-translate-y-0.5 hover:bg-right hover:shadow-xl hover:shadow-brand/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand active:translate-y-0 sm:w-auto sm:py-3.5 sm:pr-3.5 sm:text-base"
             >
               {/* shine sweep */}
               <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
@@ -235,7 +407,7 @@ export default function Hero() {
 
             <a
               href="#pricing"
-              className="group inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-brand/25 bg-white px-7 py-3 text-[15px] font-extrabold text-brand-dark shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-brand hover:bg-brand-light hover:shadow-md active:translate-y-0 sm:w-auto sm:py-3.5 sm:text-base"
+              className="group inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border-2 border-brand/25 bg-white px-7 py-3 text-[15px] font-extrabold text-brand-dark shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-brand hover:bg-brand-light hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand active:translate-y-0 sm:w-auto sm:py-3.5 sm:text-base"
             >
               View Pricing
               <ArrowUpRight
@@ -245,70 +417,46 @@ export default function Hero() {
             </a>
           </div>
 
-          {/* Assurance pills */}
-          <ul className="mt-6 flex flex-wrap justify-center gap-2 sm:gap-2.5 lg:justify-start">
-            {assurances.map(({ icon: Icon, label, tone }) => (
-              <li
-                key={label}
-                className="flex items-center gap-2 rounded-full border border-brand/10 bg-white/80 py-1.5 pl-1.5 pr-3 text-[11px] font-bold text-ink/80 shadow-sm backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-md sm:pr-3.5 sm:text-xs"
-              >
-                <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full ${tone}`}>
-                  <Icon size={13} />
-                </span>
-                {label}
-              </li>
-            ))}
-          </ul>
-
-          {/* Feature points: compact 3-column cards on mobile */}
-          <ul className="mx-auto mt-8 grid max-w-md grid-cols-3 gap-2 sm:mt-9 sm:max-w-xl sm:gap-4 lg:mx-0 lg:max-w-lg">
-            {points.map(({ icon: Icon, label }) => (
-              <li
-                key={label}
-                className="flex flex-col items-center gap-2 rounded-xl border border-brand/10 bg-white/80 px-2 py-3 text-center shadow-sm sm:flex-row sm:gap-3 sm:border-0 sm:bg-transparent sm:p-0 sm:text-left sm:shadow-none"
-              >
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand-light text-brand sm:h-11 sm:w-11">
-                  <Icon size={19} />
-                </span>
-                <span className="text-[11px] font-bold leading-tight sm:text-sm">{label}</span>
-              </li>
-            ))}
-          </ul>
+          {/* Assurance bar (3 items, one line) */}
+          <Assurances />
         </div>
 
         {/* ============ Right visual (screenshot section) ============ */}
-        <div className="relative mx-auto w-full max-w-[420px] pt-12 sm:max-w-xl sm:pb-20 sm:pt-7">
+        {/* Mobile: compact 300px "stack" -> dashboard behind, chat card overlapping its
+            bottom-right corner (slightly tilted), robot peeking over the chat's top-left.
+            sm+: original floating layout. */}
+        <div className="relative mx-auto w-full max-w-[300px] pt-9 min-[380px]:max-w-[320px] sm:max-w-xl sm:pb-20 sm:pt-7">
           {/* decorative backdrop */}
-          <div className="pointer-events-none absolute inset-x-4 bottom-6 top-12 -z-0 rounded-[2rem] bg-gradient-to-br from-brand/10 via-brand-light/60 to-amber-100/50 blur-2xl sm:inset-x-6 sm:bottom-10 sm:top-10" />
+          <div className="pointer-events-none absolute inset-x-3 bottom-4 top-10 -z-0 rounded-[2rem] bg-gradient-to-br from-brand/10 via-brand-light/60 to-amber-100/50 blur-2xl sm:inset-x-6 sm:bottom-10 sm:top-10" />
           <div
             className="pointer-events-none absolute right-0 top-6 hidden h-40 w-40 opacity-60 sm:block"
             style={{
               backgroundImage: 'radial-gradient(rgb(124 58 237 / .35) 1.5px, transparent 1.5px)',
-              backgroundSize: '14px 14px'
+              backgroundSize: '14px 14px',
             }}
           />
 
           {/* Dashboard (pushed right on sm+ so the robot never covers the sidebar) */}
-          <div className="relative ml-auto w-full sm:w-[78%]">
+          <div className="relative ml-auto w-[94%] sm:w-[78%]">
             <Dashboard />
           </div>
 
           {/* WhatsApp badge */}
           <span
-            className="float absolute left-0 top-1 z-20 grid h-12 w-12 place-items-center rounded-full bg-[#25D366] text-white shadow-lg shadow-[#25D366]/40 ring-4 ring-white sm:left-[6%] sm:top-1 sm:h-[72px] sm:w-[72px]"
+            className="float absolute left-0 top-2 z-20 grid h-10 w-10 place-items-center rounded-full bg-[#25D366] text-white shadow-lg shadow-[#25D366]/40 ring-[3px] ring-white sm:left-[6%] sm:top-1 sm:h-[72px] sm:w-[72px] sm:ring-4"
             aria-label="WhatsApp"
           >
-            <WhatsAppIcon size={28} className="sm:h-10 sm:w-10" />
+            <WhatsAppIcon size={22} className="sm:h-10 sm:w-10" />
           </span>
 
           {/* Stat chip */}
-          <div className="absolute right-0 top-2 z-20 flex items-center gap-2 rounded-xl border border-amber-200 bg-white px-2.5 py-1.5 shadow-card sm:-right-1 sm:-top-1">
-            <span className="grid h-7 w-7 place-items-center rounded-full bg-gradient-to-br from-amber-300 to-orange-400 text-white">
-              <TrendingUp size={14} />
+          <div className="absolute right-0 top-3 z-20 flex items-center gap-1.5 rounded-xl border border-amber-200 bg-white px-2 py-1 shadow-card sm:-right-1 sm:-top-1 sm:gap-2 sm:px-2.5 sm:py-1.5">
+            <span className="grid h-6 w-6 place-items-center rounded-full bg-gradient-to-br from-amber-300 to-orange-400 text-white sm:h-7 sm:w-7">
+              <TrendingUp size={12} />
             </span>
             <div className="leading-tight">
-              <p className="text-xs font-extrabold">+248</p>
-              <p className="text-[9px] text-ink/60">new leads today</p>
+              <p className="text-[11px] font-extrabold sm:text-xs">+248</p>
+              <p className="text-[8px] text-ink/60 sm:text-[9px]">new leads today</p>
             </div>
           </div>
 
@@ -323,12 +471,14 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Robot + Chat: neat row on mobile, floating layers on sm+ */}
-          <div className="relative z-20 -mt-5 flex items-end gap-2 sm:contents">
-            <div className="float w-[30%] max-w-[110px] shrink-0 sm:absolute sm:bottom-0 sm:left-0 sm:z-10 sm:w-[24%] sm:max-w-[170px]">
+          {/* Robot + Chat
+              mobile: group is `relative`, robot peeks from chat's top-left, chat tilted & overlapping dashboard
+              sm+:    `contents` -> both float absolutely over the main wrapper (original layout) */}
+          <div className="relative z-20 -mt-7 flex items-end gap-1.5 sm:contents">
+            <div className="float w-[30%] max-w-[100px] shrink-0 self-end [&_img]:h-auto [&_img]:w-full [&_svg]:h-auto [&_svg]:w-full sm:absolute sm:bottom-0 sm:left-0 sm:z-10 sm:w-[24%] sm:max-w-[170px]">
               <Robot />
             </div>
-            <div className="min-w-0 flex-1 sm:absolute sm:bottom-0 sm:right-0 sm:z-20 sm:w-[52%] sm:flex-none">
+            <div className="min-w-0 flex-1 sm:absolute sm:bottom-0 sm:right-0 sm:z-20 sm:w-[52%] sm:flex-none sm:rotate-0">
               <ChatCard />
             </div>
           </div>
