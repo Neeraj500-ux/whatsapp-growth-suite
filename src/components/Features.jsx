@@ -395,7 +395,6 @@ export default function Features() {
 
         {/* Bottom CTA */}
         <div className="mt-9 flex flex-col items-center justify-center gap-3 text-center sm:mt-12 sm:flex-row sm:gap-5">
-          <p className="text-sm font-bold text-ink/80 sm:text-base">Ready to put your WhatsApp on autopilot?</p>
           <a
             href="#pricing"
             className="group relative inline-flex w-full max-w-xs items-center justify-center gap-3 overflow-hidden rounded-full bg-gradient-to-r from-brand-dark via-brand to-brand-dark bg-[length:200%_100%] py-3 pl-7 pr-3 text-[15px] font-extrabold text-white shadow-lg shadow-brand/30 transition-all duration-500 hover:-translate-y-0.5 hover:bg-right hover:shadow-xl hover:shadow-brand/40 active:translate-y-0 sm:w-auto sm:max-w-none"

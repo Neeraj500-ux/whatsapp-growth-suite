@@ -277,10 +277,6 @@ export default function HowItWorks() {
         {/* Bottom CTA */}
         <Reveal delay={150} className="mt-9 sm:mt-12">
           <div className="flex flex-col items-center justify-center gap-3 text-center sm:flex-row sm:gap-5">
-            <p className="text-sm font-bold text-ink/80 sm:text-base">
-              Ready to put your WhatsApp on autopilot?
-            </p>
-
             <button
               type="button"
               onClick={openLeadForm}

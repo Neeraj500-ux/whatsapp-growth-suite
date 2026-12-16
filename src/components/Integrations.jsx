@@ -212,7 +212,7 @@ export default function Integrations() {
 
           <Reveal delay={200}>
             <p className="mx-auto mt-3 max-w-2xl text-[15px] leading-relaxed text-ink/75 sm:mt-4 sm:text-lg">
-              Integrate WhatsApp Crewflow Suite with the tools you already use.
+              Integrate Crewflow with the tools you already use.
             </p>
           </Reveal>
         </div>
@@ -230,7 +230,7 @@ export default function Integrations() {
               </span>
             </span>
             <span className="text-sm font-extrabold text-ink sm:text-base">
-              WhatsApp Crewflow Suite
+              Crewflow
             </span>
           </div>
 
