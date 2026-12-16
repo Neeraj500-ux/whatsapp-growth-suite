@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Theme (violet from reference). For orange/yellow use: --brand: 234 88 12; --brand-dark: 194 65 12; --brand-light: 255 237 213; --brand-soft: 255 247 237; */
+  --brand: 124 58 237;
+  --brand-dark: 84 37 168;
+  --brand-light: 238 231 250;
+  --brand-soft: 248 245 255;
+}
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { @apply font-sans text-ink antialiased overflow-x-hidden; background: linear-gradient(180deg,#fbf9ff,#f3ecfd 60%,#fbf9ff); }
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8; }
+  .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-brand-dark to-brand px-6 py-3 font-bold text-white shadow-card transition hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand; }
+  .btn-outline { @apply inline-flex items-center justify-center gap-2 rounded-xl border-2 border-brand-dark bg-white px-6 py-3 font-bold text-brand-dark transition hover:bg-brand-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand; }
+  .card { @apply rounded-2xl border border-brand/15 bg-white/90 shadow-card; }
+  .h2 { @apply text-center text-3xl font-extrabold leading-tight sm:text-4xl; }
+  .accent { @apply text-brand; }
+}
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+.float { animation: float 5s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .float { animation: none; } html { scroll-behavior: auto; } }
