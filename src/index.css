@@ -2,6 +2,21 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/fonts/plus-jakarta-sans-400.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/fonts/plus-jakarta-sans-800.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+}
+
 :root {
   /* Theme (violet from reference). For orange/yellow use: --brand: 234 88 12; --brand-dark: 194 65 12; --brand-light: 255 237 213; --brand-soft: 255 247 237; */
   --brand: 124 58 237;
@@ -22,3 +37,16 @@ body { @apply font-sans text-ink antialiased overflow-x-hidden; background: line
 @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
 .float { animation: float 5s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .float { animation: none; } html { scroll-behavior: auto; } }
+
+[class*="text-ink/"] {
+  color: rgb(27 16 51 / 0.82);
+}
+
+[class*="placeholder:text-slate-400"]::placeholder {
+  color: #64748b;
+  opacity: 1;
+}
+
+.text-orange-500 {
+  color: #c2410c;
+}

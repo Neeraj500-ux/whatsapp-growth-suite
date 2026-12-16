@@ -60,6 +60,7 @@ export default function LeadPopup() {
       <div className="relative my-auto w-full max-w-lg rounded-[1.75rem] border border-white bg-white p-5 shadow-2xl sm:p-8">
         <button
           type="button"
+          autoFocus
           onClick={() => setOpen(false)}
           className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-slate-100 text-slate-600 transition hover:bg-slate-200"
           aria-label="Close form"
@@ -104,27 +105,27 @@ export default function LeadPopup() {
               }}
             >
               <div>
-                <label className="mb-2 block text-sm font-bold text-slate-700">Full Name <span className="text-orange-500">*</span></label>
+                <label htmlFor="popup-lead-name" className="mb-2 block text-sm font-bold text-slate-700">Full Name <span className="text-orange-500">*</span></label>
                 <div className="group flex items-center rounded-xl border border-slate-200 bg-slate-50 focus-within:border-purple-500 focus-within:ring-4 focus-within:ring-purple-100">
                   <User className="ml-4 shrink-0 text-slate-400" size={19} />
-                  <input type="text" name="name" value={formData.name} onChange={handleChange} required autoComplete="name" placeholder="Enter your full name" className="w-full rounded-xl bg-transparent px-4 py-3.5 text-sm outline-none" />
+                  <input id="popup-lead-name" type="text" name="name" value={formData.name} onChange={handleChange} required autoComplete="name" placeholder="Enter your full name" className="w-full rounded-xl bg-transparent px-4 py-3.5 text-sm outline-none" />
                 </div>
               </div>
 
               <div>
-                <label className="mb-2 block text-sm font-bold text-slate-700">Phone Number <span className="text-orange-500">*</span></label>
+                <label htmlFor="popup-lead-phone" className="mb-2 block text-sm font-bold text-slate-700">Phone Number <span className="text-orange-500">*</span></label>
                 <div className="group flex items-center rounded-xl border border-slate-200 bg-slate-50 focus-within:border-purple-500 focus-within:ring-4 focus-within:ring-purple-100">
                   <Phone className="ml-4 shrink-0 text-slate-400" size={19} />
                   <span className="ml-3 border-r border-slate-200 pr-3 text-sm font-bold text-slate-600">+91</span>
-                  <input type="tel" name="number" value={formData.number} onChange={(event) => setFormData((previous) => ({ ...previous, number: event.target.value.replace(/\D/g, '').slice(0, 10) }))} required pattern="[0-9]{10}" inputMode="numeric" autoComplete="tel-national" placeholder="10-digit mobile number" className="w-full rounded-xl bg-transparent px-4 py-3.5 text-sm outline-none" />
+                  <input id="popup-lead-phone" type="tel" name="number" value={formData.number} onChange={(event) => setFormData((previous) => ({ ...previous, number: event.target.value.replace(/\D/g, '').slice(0, 10) }))} required pattern="[0-9]{10}" inputMode="numeric" autoComplete="tel-national" placeholder="10-digit mobile number" className="w-full rounded-xl bg-transparent px-4 py-3.5 text-sm outline-none" />
                 </div>
               </div>
 
               <div>
-                <label className="mb-2 block text-sm font-bold text-slate-700">When Are You Planning To Purchase? <span className="text-orange-500">*</span></label>
+                <label htmlFor="popup-lead-purchase-time" className="mb-2 block text-sm font-bold text-slate-700">When Are You Planning To Purchase? <span className="text-orange-500">*</span></label>
                 <div className="group relative flex items-center rounded-xl border border-slate-200 bg-slate-50 focus-within:border-purple-500 focus-within:ring-4 focus-within:ring-purple-100">
                   <CalendarDays className="ml-4 shrink-0 text-slate-400" size={19} />
-                  <select name="purchaseTime" value={formData.purchaseTime} onChange={handleChange} required className="w-full appearance-none rounded-xl bg-transparent px-4 py-3.5 pr-10 text-sm outline-none">
+                  <select id="popup-lead-purchase-time" name="purchaseTime" value={formData.purchaseTime} onChange={handleChange} required className="w-full appearance-none rounded-xl bg-transparent px-4 py-3.5 pr-10 text-sm outline-none">
                     <option value="" disabled>Select your purchase timeline</option>
                     {purchaseOptions.map((option) => <option key={option} value={option}>{option}</option>)}
                   </select>
@@ -133,10 +134,10 @@ export default function LeadPopup() {
               </div>
 
               <div>
-                <label className="mb-2 block text-sm font-bold text-slate-700">Email Address <span className="text-orange-500">*</span></label>
+                <label htmlFor="popup-lead-email" className="mb-2 block text-sm font-bold text-slate-700">Email Address <span className="text-orange-500">*</span></label>
                 <div className="group flex items-center rounded-xl border border-slate-200 bg-slate-50 focus-within:border-purple-500 focus-within:ring-4 focus-within:ring-purple-100">
                   <Mail className="ml-4 shrink-0 text-slate-400" size={19} />
-                  <input type="email" name="email" value={formData.email} onChange={handleChange} required autoComplete="email" placeholder="Enter your email address" className="w-full rounded-xl bg-transparent px-4 py-3.5 text-sm outline-none" />
+                  <input id="popup-lead-email" type="email" name="email" value={formData.email} onChange={handleChange} required autoComplete="email" placeholder="Enter your email address" className="w-full rounded-xl bg-transparent px-4 py-3.5 text-sm outline-none" />
                 </div>
               </div>
 

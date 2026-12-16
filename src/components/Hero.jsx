@@ -447,6 +447,7 @@ export default function Hero() {
           <span
             className="float absolute left-0 top-2 z-20 grid h-10 w-10 place-items-center rounded-full bg-[#25D366] text-white shadow-lg shadow-[#25D366]/40 ring-[3px] ring-white sm:left-[6%] sm:top-1 sm:h-[72px] sm:w-[72px] sm:ring-4"
             aria-label="WhatsApp"
+            role="img"
           >
             <WhatsAppIcon size={22} className="sm:h-10 sm:w-10" />
           </span>
