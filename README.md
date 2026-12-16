@@ -1,4 +1,4 @@
-# WhatsApp Growth Suite – React Landing Page
+# WhatsApp Crewflow  Suite – React Landing Page
 
 React 18 + Vite + Tailwind CSS + lucide-react. Fully responsive (mobile → desktop).
 

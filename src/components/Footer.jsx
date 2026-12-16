@@ -18,7 +18,7 @@ export default function Footer() {
           ))}
         </div>
       </div>
-      <p className="mt-6 text-center text-xs text-ink/60">© {new Date().getFullYear()} WhatsApp Growth Suite. All rights reserved.</p>
+      <p className="mt-6 text-center text-xs text-ink/60">© {new Date().getFullYear()} WhatsApp Crewflow  Suite. All rights reserved.</p>
     </footer>
   )
 }
