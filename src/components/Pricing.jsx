@@ -66,6 +66,11 @@ const css = `
 @keyframes pr-gradient { 0%,100% { background-position: 0% 50% } 50% { background-position: 100% 50% } }
 @keyframes pr-dot { 0%,60%,100% { transform: translateY(0); opacity: .5 } 30% { transform: translateY(-4px); opacity: 1 } }
 @keyframes pr-bubble-in { from { opacity: 0; transform: translateY(8px) scale(.96) } to { opacity: 1; transform: none } }
+@keyframes pr-btn-glow {
+  0%,100% { box-shadow: 0 10px 24px -8px rgba(245,158,11,.55), 0 0 0 0 rgba(250,204,21,.0) }
+  50%     { box-shadow: 0 14px 30px -8px rgba(245,158,11,.75), 0 0 0 5px rgba(250,204,21,.22) }
+}
+@keyframes pr-arrow { 0%,100% { transform: translateX(0) } 50% { transform: translateX(3px) } }
 
 .pr-float    { animation: pr-float 3.2s ease-in-out infinite }
 .pr-blob     { animation: pr-blob 12s ease-in-out infinite }
@@ -76,9 +81,11 @@ const css = `
 .pr-gradient { background-size: 200% 100%; animation: pr-gradient 5s ease-in-out infinite }
 .pr-dot      { animation: pr-dot 1.2s ease-in-out infinite }
 .pr-bubble   { animation: pr-bubble-in .6s ease-out both }
+.pr-btn-glow { animation: pr-btn-glow 2.8s ease-in-out infinite }
+.pr-arrow    { animation: pr-arrow 1.6s ease-in-out infinite }
 
 @media (prefers-reduced-motion: reduce) {
-  .pr-float, .pr-blob, .pr-blob-2, .pr-ping, .pr-shine, .pr-glow, .pr-gradient, .pr-dot, .pr-bubble { animation: none !important }
+  .pr-float, .pr-blob, .pr-blob-2, .pr-ping, .pr-shine, .pr-glow, .pr-gradient, .pr-dot, .pr-bubble, .pr-btn-glow, .pr-arrow { animation: none !important }
   .pr-ping, .pr-shine { display: none }
 }
 `
@@ -167,6 +174,36 @@ function Reveal({ children, delay = 0, className = '' }) {
 }
 
 /* ------------------------------------------------------------------ */
+/* Yellow "Get Started" button (used on every plan card)               */
+/* ------------------------------------------------------------------ */
+function YellowButton({ featured, children, onClick }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={`group/btn relative flex min-h-[50px] w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-yellow-300 via-amber-300 to-yellow-400 px-6 py-3 text-[15px] font-extrabold text-brand-dark ring-1 ring-amber-400/70 transition-all duration-300 hover:-translate-y-0.5 hover:brightness-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${
+        featured
+          ? 'pr-btn-glow'
+          : 'shadow-lg shadow-amber-400/40 hover:shadow-xl hover:shadow-amber-400/60'
+      }`}
+    >
+      {/* shine sweep on hover */}
+      <span
+        className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/70 to-transparent transition-transform duration-700 group-hover/btn:translate-x-full motion-reduce:hidden"
+        aria-hidden="true"
+      />
+      <span className="relative">{children}</span>
+      <span
+        className="relative grid h-7 w-7 place-items-center rounded-full bg-brand-dark text-yellow-300 transition-transform duration-300 group-hover/btn:translate-x-0.5"
+        aria-hidden="true"
+      >
+        <ArrowRight size={15} className={featured ? 'pr-arrow' : ''} />
+      </span>
+    </button>
+  )
+}
+
+/* ------------------------------------------------------------------ */
 /* Plan card                                                           */
 /* ------------------------------------------------------------------ */
 function PlanCard({ plan, index }) {
@@ -184,13 +221,21 @@ function PlanCard({ plan, index }) {
       } ${featured ? 'lg:-mt-4' : ''}`}
     >
       <article
-        className={`group relative flex h-full flex-col rounded-3xl p-3.5 transition-[transform,border-color] duration-300 hover:-translate-y-1.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-5 ${
+        className={`group relative flex h-full flex-col overflow-visible rounded-3xl p-3.5 transition-[transform,border-color] duration-300 hover:-translate-y-1.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-5 ${
           featured
             ? 'pr-glow bg-gradient-to-b from-brand-dark to-brand ring-2 ring-yellow-300/60 lg:pb-7'
             : 'border border-brand/15 bg-white shadow-card hover:border-brand/40 hover:shadow-xl hover:shadow-brand/15'
         }`}
         aria-label={`${plan.name}, ₹${plan.amount} per month`}
       >
+        {/* Accent line that grows on hover (regular cards) */}
+        {!featured && (
+          <span
+            className="pointer-events-none absolute inset-x-8 top-0 h-1 origin-center scale-x-0 rounded-b-full bg-gradient-to-r from-brand via-amber-300 to-brand transition-transform duration-500 group-hover:scale-x-100 motion-reduce:hidden"
+            aria-hidden="true"
+          />
+        )}
+
         {/* Shine sweep across the featured card */}
         {featured && (
           <span
@@ -219,20 +264,24 @@ function PlanCard({ plan, index }) {
 
         {/* Header */}
         <div className="relative px-1 pt-1 text-center">
+          <span
+            className={`mx-auto grid h-11 w-11 place-items-center rounded-2xl shadow-sm ring-1 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:transform-none ${
+              featured
+                ? 'pr-float bg-white/15 ring-white/25'
+                : 'bg-gradient-to-br from-brand-light to-white ring-brand/15'
+            }`}
+          >
+            <Icon
+              size={22}
+              className={featured ? 'text-yellow-300' : 'text-brand'}
+              aria-hidden="true"
+            />
+          </span>
           <h3
-            className={`flex items-center justify-center gap-2 text-lg font-extrabold sm:text-xl ${
+            className={`mt-2.5 text-lg font-extrabold sm:text-xl ${
               featured ? 'text-white' : 'text-ink'
             }`}
           >
-            <span className={featured ? 'pr-float inline-flex' : 'inline-flex'}>
-              <Icon
-                size={22}
-                className={`transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:transform-none ${
-                  featured ? 'text-yellow-300' : 'text-brand'
-                }`}
-                aria-hidden="true"
-              />
-            </span>
             {plan.name}
           </h3>
           <p className={`mt-1 text-xs sm:text-sm ${featured ? 'text-white/80' : 'text-ink/60'}`}>
@@ -242,7 +291,7 @@ function PlanCard({ plan, index }) {
 
         {/* Body */}
         <div className="relative mt-4 flex flex-1 flex-col rounded-2xl bg-white p-4 shadow-inner sm:p-5">
-          <p className="rounded-xl bg-brand-light px-3 py-2.5 text-center">
+          <p className="rounded-xl bg-gradient-to-br from-brand-light to-white px-3 py-2.5 text-center ring-1 ring-brand/10">
             {/* Animated number for sighted users, real value for screen readers */}
             <span className="sr-only">₹{plan.amount}</span>
             <span
@@ -282,15 +331,9 @@ function PlanCard({ plan, index }) {
 
           {/* mt-auto pins the button to the bottom so all cards line up */}
           <div className="mt-auto pt-5">
-            <button
-              type="button"
-              onClick={openLeadForm}
-              className={`flex min-h-[48px] w-full items-center justify-center text-center ${
-                featured ? 'btn-primary' : 'btn-outline'
-              }`}
-            >
+            <YellowButton featured={featured} onClick={openLeadForm}>
               Get Started
-            </button>
+            </YellowButton>
           </div>
         </div>
       </article>
@@ -337,7 +380,7 @@ function HelpBanner() {
           <button
             type="button"
             onClick={openLeadForm}
-            className="group relative mt-5 inline-flex min-h-[48px] w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-yellow-300 px-7 py-3 text-[15px] font-extrabold text-brand-dark shadow-lg shadow-black/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-yellow-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:w-auto"
+            className="group relative mt-5 inline-flex min-h-[48px] w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-yellow-300 via-amber-300 to-yellow-400 px-7 py-3 text-[15px] font-extrabold text-brand-dark shadow-lg shadow-black/20 transition-all duration-300 hover:-translate-y-0.5 hover:brightness-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:w-auto"
           >
             <span
               className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/60 to-transparent transition-transform duration-700 group-hover:translate-x-full motion-reduce:hidden"

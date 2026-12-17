@@ -3,6 +3,7 @@ import {
   ArrowUpRight,
   CheckCheck,
   Clock,
+  MessageCircle,
   MousePointerClick,
   Sparkles,
   TrendingUp,
@@ -56,13 +57,76 @@ const assurances = [
 
 const nav = ['Dashboard', 'Leads', 'Automations', 'Campaigns', 'Reports']
 
-/* Small self-contained keyframes for the assurance pills.
-   They switch off for people who prefer reduced motion. */
+/* Floating icons in the background.
+   They rise through the FULL height of the hero section (mobile + desktop),
+   because the animation uses `bottom: 100%` instead of a fixed pixel distance.
+   [left %, size px, rise duration s, delay s, icon, color, sway duration s] */
+const floaters = [
+  [3, 30, 14, 0, 'chat', 'brand', 4],
+  [10, 24, 17, 5, 'check', 'green', 5],
+  [18, 34, 15, 8, 'zap', 'amber', 4.5],
+  [27, 28, 18, 2, 'chat', 'green', 5.5],
+  [36, 36, 16, 10, 'spark', 'brand', 4],
+  [45, 26, 19, 4, 'check', 'brand', 6],
+  [54, 34, 15, 7, 'chat', 'brand', 4.5],
+  [63, 28, 18, 12, 'trend', 'green', 5],
+  [72, 36, 16, 1, 'zap', 'amber', 4],
+  [80, 26, 19, 6, 'check', 'green', 5.5],
+  [87, 34, 15, 9, 'chat', 'green', 4.5],
+  [93, 28, 17, 3, 'spark', 'brand', 5],
+  [58, 24, 20, 14, 'check', 'amber', 6],
+  [22, 24, 20, 13, 'trend', 'brand', 5],
+]
+
+const floaterTone = {
+  brand: 'bg-brand/15 text-brand ring-brand/25',
+  green: 'bg-[#25D366]/20 text-[#128C7E] ring-[#25D366]/30',
+  amber: 'bg-amber-300/30 text-orange-600 ring-amber-300/40',
+}
+
+const floaterIcons = {
+  chat: MessageCircle,
+  check: CheckCheck,
+  zap: Zap,
+  spark: Sparkles,
+  trend: TrendingUp,
+}
+
+/* Small self-contained keyframes for the assurance pills, floating icons
+   and the Crewflow badge. They switch off for people who prefer reduced motion. */
 const css = `
 @keyframes hr-pill-in { from { opacity: 0; transform: translateY(10px) scale(.97) } to { opacity: 1; transform: none } }
 @keyframes hr-click   { 0%,55%,100% { transform: translate(0,0) scale(1) } 68% { transform: translate(1.5px,1.5px) scale(.82) } 80% { transform: translate(0,0) scale(1.08) } }
 @keyframes hr-tick    { 0%,100% { transform: rotate(0) } 25% { transform: rotate(-14deg) } 75% { transform: rotate(14deg) } }
 @keyframes hr-ping    { 0% { transform: scale(1); opacity: .55 } 80%,100% { transform: scale(1.8); opacity: 0 } }
+
+/* Rise from the bottom of the hero ALL the way to its top edge. */
+@keyframes hr-rise {
+  0%   { bottom: -60px; opacity: 0 }
+  8%   { opacity: .95 }
+  88%  { opacity: .6 }
+  100% { bottom: 100%; opacity: 0 }
+}
+/* Gentle left-right drift + tilt while rising */
+@keyframes hr-sway {
+  0%,100% { transform: translateX(-7px) rotate(-8deg) scale(1) }
+  50%     { transform: translateX(7px) rotate(8deg) scale(1.08) }
+}
+/* Crewflow badge: soft up-down bob */
+@keyframes hr-brand-bob {
+  0%,100% { transform: translateY(0) }
+  50%     { transform: translateY(-3px) }
+}
+/* Crewflow badge: gradient border slowly flows */
+@keyframes hr-brand-flow {
+  0%   { background-position: 0% 50% }
+  100% { background-position: 200% 50% }
+}
+/* Crewflow badge: shine sweep */
+@keyframes hr-brand-shine {
+  0%,60% { transform: translateX(-120%) skewX(-20deg) }
+  100%   { transform: translateX(260%) skewX(-20deg) }
+}
 
 /* Mobile heading: exactly 2 lines. !important so global h1 styles can't override it */
 h1.hr-h1 { font-size: clamp(20px, 7vw, 34px) !important; line-height: 1.2 !important; }
@@ -77,10 +141,20 @@ h1.hr-h1 .hr-l { display: block; white-space: nowrap; }
 .hr-click { animation: hr-click 2.6s ease-in-out infinite }
 .hr-tick  { animation: hr-tick 2.6s ease-in-out infinite }
 .hr-ping  { animation: hr-ping 2.2s cubic-bezier(0,0,.2,1) infinite }
+.hr-float-icon { position: absolute; bottom: -60px; opacity: 0; animation: hr-rise linear infinite; will-change: bottom, opacity }
+.hr-sway { animation: hr-sway ease-in-out infinite }
+.hr-brand-bob { animation: hr-brand-bob 3.2s ease-in-out infinite }
+.hr-brand-border {
+  background-image: linear-gradient(90deg, #6d28d9, #7c3aed, #f97316, #fbbf24, #6d28d9);
+  background-size: 200% 100%;
+  animation: hr-brand-flow 4s linear infinite;
+}
+.hr-brand-shine { animation: hr-brand-shine 3.6s ease-in-out infinite }
 
 @media (prefers-reduced-motion: reduce) {
-  .hr-pill, .hr-click, .hr-tick, .hr-ping { animation: none !important }
-  .hr-ping { display: none }
+  .hr-pill, .hr-click, .hr-tick, .hr-ping, .hr-float-icon, .hr-sway,
+  .hr-brand-bob, .hr-brand-border, .hr-brand-shine { animation: none !important }
+  .hr-ping, .hr-float-icon, .hr-brand-shine { display: none }
 }
 `
 
@@ -272,6 +346,57 @@ function ChatCard() {
 }
 
 /* ------------------------------------------------------------------ */
+/* Crewflow brand badge (name only).                                   */
+/* It sits BELOW the hero image in normal flow, so it never covers any */
+/* text or button. Thin gradient lines on both sides make it look like */
+/* a neat brand divider. Fully responsive, text never wraps.          */
+/* ------------------------------------------------------------------ */
+function BrandBadge() {
+  return (
+    <div className="relative z-30 mt-3 flex items-center justify-center gap-3 sm:mt-4 sm:gap-4">
+      {/* left line */}
+      <span
+        className="h-px w-8 bg-gradient-to-r from-transparent to-brand/50 min-[380px]:w-12 sm:w-20"
+        aria-hidden="true"
+      />
+
+      <div className="hr-brand-bob">
+        <a
+          href="#top"
+          aria-label="Crewflow"
+          className="hr-brand-border group relative block rounded-full p-[2px] shadow-lg shadow-brand/25 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-brand/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+        >
+          {/* soft glow behind the badge */}
+          <span
+            className="pointer-events-none absolute -inset-2 -z-10 rounded-full bg-gradient-to-r from-brand/30 via-orange-400/25 to-amber-300/30 blur-xl"
+            aria-hidden="true"
+          />
+
+          {/* inner white pill */}
+          <span className="relative block overflow-hidden rounded-full bg-white px-5 py-1.5 min-[380px]:px-6 min-[380px]:py-2 sm:px-8 sm:py-2.5">
+            <span className="whitespace-nowrap bg-gradient-to-r from-brand-dark via-brand to-orange-500 bg-clip-text text-lg font-extrabold tracking-tight text-transparent min-[380px]:text-xl sm:text-2xl">
+              Crewflow
+            </span>
+
+            {/* shine sweep */}
+            <span
+              className="hr-brand-shine pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/80 to-transparent"
+              aria-hidden="true"
+            />
+          </span>
+        </a>
+      </div>
+
+      {/* right line */}
+      <span
+        className="h-px w-8 bg-gradient-to-l from-transparent to-orange-400/60 min-[380px]:w-12 sm:w-20"
+        aria-hidden="true"
+      />
+    </div>
+  )
+}
+
+/* ------------------------------------------------------------------ */
 /* Assurance bar: all three items always sit in ONE line.              */
 /* Mobile (< sm): one card split into 3 equal columns, each column =   */
 /*                icon tile on top + short label below.                */
@@ -316,13 +441,47 @@ function Assurances() {
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden pb-12 pt-6 sm:pb-20 sm:pt-12 lg:pt-16">
+    <section
+      id="top"
+      className="relative overflow-hidden pb-12 pt-6 sm:pb-20 sm:pt-12 lg:pt-16"
+    >
       <style>{css}</style>
 
       {/* soft background glows */}
       <div className="pointer-events-none absolute -right-24 top-0 h-72 w-72 rounded-full bg-brand/15 blur-3xl sm:-right-32 sm:h-[480px] sm:w-[480px]" />
       <div className="pointer-events-none absolute -left-24 bottom-0 h-56 w-56 rounded-full bg-[#25D366]/10 blur-3xl" />
       <div className="pointer-events-none absolute bottom-20 right-0 h-48 w-48 rounded-full bg-amber-300/20 blur-3xl" />
+
+      {/* Floating icons: start at the very bottom of the hero and rise to the very top
+          (mobile + desktop), swaying gently, behind the content. */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        {floaters.map(([left, size, dur, delay, icon, tone, sway], i) => {
+          const Icon = floaterIcons[icon]
+          return (
+            <span
+              key={i}
+              className="hr-float-icon"
+              style={{
+                left: `${left}%`,
+                animationDuration: `${dur}s`,
+                animationDelay: `${delay}s`,
+              }}
+            >
+              <span
+                className={`hr-sway grid place-items-center rounded-full shadow-sm ring-1 ${floaterTone[tone]}`}
+                style={{
+                  width: size,
+                  height: size,
+                  animationDuration: `${sway}s`,
+                  animationDelay: `${delay}s`,
+                }}
+              >
+                <Icon size={size * 0.5} />
+              </span>
+            </span>
+          )
+        })}
+      </div>
 
       <div className="container-x relative grid items-center gap-10 sm:gap-14 lg:grid-cols-2 lg:gap-10">
         {/* ============ Left content ============ */}
@@ -424,67 +583,73 @@ export default function Hero() {
         </div>
 
         {/* ============ Right visual (screenshot section) ============ */}
-        {/* Mobile: compact 300px "stack" -> dashboard behind, chat card overlapping its
-            bottom-right corner (slightly tilted), robot peeking over the chat's top-left.
-            sm+: original floating layout. */}
-        <div className="relative mx-auto w-full max-w-[300px] pt-9 min-[380px]:max-w-[320px] sm:max-w-xl sm:pb-20 sm:pt-7">
-          {/* decorative backdrop */}
-          <div className="pointer-events-none absolute inset-x-3 bottom-4 top-10 -z-0 rounded-[2rem] bg-gradient-to-br from-brand/10 via-brand-light/60 to-amber-100/50 blur-2xl sm:inset-x-6 sm:bottom-10 sm:top-10" />
-          <div
-            className="pointer-events-none absolute right-0 top-6 hidden h-40 w-40 opacity-60 sm:block"
-            style={{
-              backgroundImage: 'radial-gradient(rgb(124 58 237 / .35) 1.5px, transparent 1.5px)',
-              backgroundSize: '14px 14px',
-            }}
-          />
+        {/* Outer wrapper: width limits + the Crewflow badge BELOW the image.
+            Inner stack: the actual hero image (dashboard, chips, robot, chat).
+            Because the badge is a normal-flow sibling after the stack, it can
+            never cover any text or button inside the image. */}
+        <div className="mx-auto w-full max-w-[300px] min-[380px]:max-w-[320px] sm:max-w-xl">
+          <div className="relative pt-9 sm:pb-20 sm:pt-7">
+            {/* decorative backdrop */}
+            <div className="pointer-events-none absolute inset-x-3 bottom-4 top-10 -z-0 rounded-[2rem] bg-gradient-to-br from-brand/10 via-brand-light/60 to-amber-100/50 blur-2xl sm:inset-x-6 sm:bottom-10 sm:top-10" />
+            <div
+              className="pointer-events-none absolute right-0 top-6 hidden h-40 w-40 opacity-60 sm:block"
+              style={{
+                backgroundImage: 'radial-gradient(rgb(124 58 237 / .35) 1.5px, transparent 1.5px)',
+                backgroundSize: '14px 14px',
+              }}
+            />
 
-          {/* Dashboard (pushed right on sm+ so the robot never covers the sidebar) */}
-          <div className="relative ml-auto w-[94%] sm:w-[78%]">
-            <Dashboard />
-          </div>
+            {/* Dashboard (pushed right on sm+ so the robot never covers the sidebar) */}
+            <div className="relative ml-auto w-[94%] sm:w-[78%]">
+              <Dashboard />
+            </div>
 
-          {/* WhatsApp badge */}
-          <span
-            className="float absolute left-0 top-2 z-20 grid h-10 w-10 place-items-center rounded-full bg-[#25D366] text-white shadow-lg shadow-[#25D366]/40 ring-[3px] ring-white sm:left-[6%] sm:top-1 sm:h-[72px] sm:w-[72px] sm:ring-4"
-            aria-label="WhatsApp"
-            role="img"
-          >
-            <WhatsAppIcon size={22} className="sm:h-10 sm:w-10" />
-          </span>
-
-          {/* Stat chip */}
-          <div className="absolute right-0 top-3 z-20 flex items-center gap-1.5 rounded-xl border border-amber-200 bg-white px-2 py-1 shadow-card sm:-right-1 sm:-top-1 sm:gap-2 sm:px-2.5 sm:py-1.5">
-            <span className="grid h-6 w-6 place-items-center rounded-full bg-gradient-to-br from-amber-300 to-orange-400 text-white sm:h-7 sm:w-7">
-              <TrendingUp size={12} />
+            {/* WhatsApp badge */}
+            <span
+              className="float absolute left-0 top-2 z-20 grid h-10 w-10 place-items-center rounded-full bg-[#25D366] text-white shadow-lg shadow-[#25D366]/40 ring-[3px] ring-white sm:left-[6%] sm:top-1 sm:h-[72px] sm:w-[72px] sm:ring-4"
+              aria-label="WhatsApp"
+              role="img"
+            >
+              <WhatsAppIcon size={22} className="sm:h-10 sm:w-10" />
             </span>
-            <div className="leading-tight">
-              <p className="text-[11px] font-extrabold sm:text-xs">+248</p>
-              <p className="text-[8px] text-ink/60 sm:text-[9px]">new leads today</p>
+
+            {/* Stat chip */}
+            <div className="absolute right-0 top-3 z-20 flex items-center gap-1.5 rounded-xl border border-amber-200 bg-white px-2 py-1 shadow-card sm:-right-1 sm:-top-1 sm:gap-2 sm:px-2.5 sm:py-1.5">
+              <span className="grid h-6 w-6 place-items-center rounded-full bg-gradient-to-br from-amber-300 to-orange-400 text-white sm:h-7 sm:w-7">
+                <TrendingUp size={12} />
+              </span>
+              <div className="leading-tight">
+                <p className="text-[11px] font-extrabold sm:text-xs">+248</p>
+                <p className="text-[8px] text-ink/60 sm:text-[9px]">new leads today</p>
+              </div>
+            </div>
+
+            {/* Reply-time chip (tablet/desktop only) */}
+            <div className="absolute left-0 top-[38%] z-20 hidden items-center gap-2 rounded-xl border border-brand/10 bg-white px-2.5 py-1.5 shadow-card sm:flex">
+              <span className="grid h-7 w-7 place-items-center rounded-full bg-brand-light text-brand">
+                <Zap size={14} />
+              </span>
+              <div className="leading-tight">
+                <p className="text-xs font-extrabold">2 sec</p>
+                <p className="text-[9px] text-ink/60">avg. reply time</p>
+              </div>
+            </div>
+
+            {/* Robot + Chat
+                mobile: robot peeks beside the chat, chat overlaps the dashboard
+                sm+:    `contents` -> both float absolutely over the stack (original layout) */}
+            <div className="relative z-20 -mt-7 flex items-end gap-1.5 sm:contents">
+              <div className="float w-[30%] max-w-[100px] shrink-0 self-end [&_img]:h-auto [&_img]:w-full [&_svg]:h-auto [&_svg]:w-full sm:absolute sm:bottom-0 sm:left-0 sm:z-10 sm:w-[24%] sm:max-w-[170px]">
+                <Robot />
+              </div>
+              <div className="min-w-0 flex-1 sm:absolute sm:bottom-0 sm:right-0 sm:z-20 sm:w-[52%] sm:flex-none sm:rotate-0">
+                <ChatCard />
+              </div>
             </div>
           </div>
 
-          {/* Reply-time chip (tablet/desktop only) */}
-          <div className="absolute left-0 top-[38%] z-20 hidden items-center gap-2 rounded-xl border border-brand/10 bg-white px-2.5 py-1.5 shadow-card sm:flex">
-            <span className="grid h-7 w-7 place-items-center rounded-full bg-brand-light text-brand">
-              <Zap size={14} />
-            </span>
-            <div className="leading-tight">
-              <p className="text-xs font-extrabold">2 sec</p>
-              <p className="text-[9px] text-ink/60">avg. reply time</p>
-            </div>
-          </div>
-
-          {/* Robot + Chat
-              mobile: group is `relative`, robot peeks from chat's top-left, chat tilted & overlapping dashboard
-              sm+:    `contents` -> both float absolutely over the main wrapper (original layout) */}
-          <div className="relative z-20 -mt-7 flex items-end gap-1.5 sm:contents">
-            <div className="float w-[30%] max-w-[100px] shrink-0 self-end [&_img]:h-auto [&_img]:w-full [&_svg]:h-auto [&_svg]:w-full sm:absolute sm:bottom-0 sm:left-0 sm:z-10 sm:w-[24%] sm:max-w-[170px]">
-              <Robot />
-            </div>
-            <div className="min-w-0 flex-1 sm:absolute sm:bottom-0 sm:right-0 sm:z-20 sm:w-[52%] sm:flex-none sm:rotate-0">
-              <ChatCard />
-            </div>
-          </div>
+          {/* Crewflow brand badge: sits just below the image, covers nothing */}
+          <BrandBadge />
         </div>
       </div>
     </section>

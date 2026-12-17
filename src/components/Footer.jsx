@@ -2,13 +2,10 @@ import {
   ArrowUp,
   ArrowUpRight,
   CheckCheck,
-  CheckCircle2,
   ChevronRight,
-  Clock,
   Instagram,
   Linkedin,
   Mail,
-  MapPin,
   MessageCircle,
   Phone,
   Youtube,
@@ -41,15 +38,6 @@ const links = [
   ['FAQ', '#faq'],
 ]
 
-/* What the product does (plain list, no links) */
-const abilities = [
-  'Auto replies',
-  'Capture leads',
-  'Manage customers',
-  'Run campaigns',
-  'Track reports',
-]
-
 /* Replace the URLs with your real profiles */
 const socials = [
   [Youtube, 'YouTube', 'https://www.youtube.com/'],
@@ -61,8 +49,6 @@ const socials = [
 const EMAIL = 'hello@yourbusiness.com'
 const PHONE = '+91 00000 00000'
 const PHONE_HREF = 'tel:+910000000000'
-const LOCATION = 'India'
-const HOURS = 'Mon – Sat, 9am – 7pm'
 const WHATSAPP_LINK = 'https://wa.me/910000000000?text=Hi%2C%20I%20want%20to%20know%20more'
 
 /* Legal pages: put your real page links here */
@@ -73,19 +59,17 @@ const legal = [
 
 /* Floating chat icons: [left %, size px, duration s, delay s, icon] */
 const bubbles = [
-  [5, 34, 11, 0, 'chat'],
-  [17, 26, 14, 3, 'check'],
-  [30, 40, 12, 6, 'chat'],
-  [44, 28, 15, 1.5, 'check'],
-  [58, 36, 13, 4.5, 'chat'],
-  [72, 30, 16, 8, 'check'],
-  [84, 38, 12, 2.5, 'chat'],
-  [94, 26, 14, 7, 'check'],
+  [6, 34, 11, 0, 'chat'],
+  [22, 26, 14, 3, 'check'],
+  [40, 38, 12, 6, 'chat'],
+  [58, 28, 15, 1.5, 'check'],
+  [76, 36, 13, 4.5, 'chat'],
+  [92, 28, 16, 8, 'check'],
 ]
 
 /* Self-contained keyframes. All motion switches off for reduced-motion users. */
 const css = `
-@keyframes ft-rise   { 0% { transform: translateY(0) scale(.8); opacity: 0 } 15% { opacity: .55 } 85% { opacity: .25 } 100% { transform: translateY(-620px) scale(1.15); opacity: 0 } }
+@keyframes ft-rise   { 0% { transform: translateY(0) scale(.8); opacity: 0 } 15% { opacity: .55 } 85% { opacity: .25 } 100% { transform: translateY(-560px) scale(1.15); opacity: 0 } }
 @keyframes ft-q      { 0% { opacity: 0; transform: translateY(6px) } 6%,92% { opacity: 1; transform: none } 98%,100% { opacity: 0 } }
 @keyframes ft-typing { 0%,10% { opacity: 0 } 14%,38% { opacity: 1 } 42%,100% { opacity: 0 } }
 @keyframes ft-reply  { 0%,42% { opacity: 0; transform: translateY(6px) scale(.97) } 48%,92% { opacity: 1; transform: none } 98%,100% { opacity: 0 } }
@@ -132,11 +116,11 @@ function scrollToTop() {
 }
 
 /* Looping mini conversation: question -> typing dots -> auto reply.
-   Only rendered on large screens (hidden on mobile and tablet). */
+   Only shown on extra-large screens. */
 function LiveChat() {
   return (
     <div className="overflow-hidden rounded-2xl border border-white/15 bg-white/10 shadow-2xl shadow-black/30 backdrop-blur">
-      <div className="flex items-center gap-2.5 bg-[#075E54] px-3 py-2 text-white">
+      <div className="flex items-center gap-2.5 bg-[#075E54] px-3 py-2.5 text-white">
         <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#25D366]">
           <WhatsAppIcon size={16} />
         </span>
@@ -181,25 +165,17 @@ function LiveChat() {
 }
 
 /* One row in the contact list */
-function ContactRow({ icon: Icon, children, href }) {
-  const inner = (
-    <>
+function ContactRow({ icon: Icon, href, children }) {
+  return (
+    <a
+      href={href}
+      className="group flex min-h-[48px] items-center gap-3 text-sm font-semibold text-white/85 transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300"
+    >
       <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/10 text-amber-300 ring-1 ring-white/15 transition group-hover:bg-amber-300 group-hover:text-[#1a0a3d]">
         <Icon size={16} />
       </span>
       <span className="min-w-0 break-words text-left">{children}</span>
-    </>
-  )
-  const cls = 'group flex min-h-[44px] items-center gap-3 text-sm font-semibold text-white/85'
-  return href ? (
-    <a
-      href={href}
-      className={`${cls} transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300`}
-    >
-      {inner}
     </a>
-  ) : (
-    <div className={cls}>{inner}</div>
   )
 }
 
@@ -243,9 +219,9 @@ export default function Footer() {
       </div>
 
       <div className="container-x relative pt-10 sm:pt-14">
-        <div className="grid items-start gap-10 md:grid-cols-2 md:gap-x-10 lg:grid-cols-[1.25fr_0.7fr_0.9fr_1fr] lg:gap-x-10">
-          {/* ===== Brand (+ chat card on large screens) ===== */}
-          <div className="flex flex-col items-center text-center md:items-start md:text-left">
+        <div className="grid items-start gap-10 md:grid-cols-2 md:gap-x-10 lg:grid-cols-[1.3fr_0.7fr_1fr] xl:grid-cols-[1.2fr_0.65fr_0.95fr_1fr] xl:gap-x-8">
+          {/* ===== Brand ===== */}
+          <div className="flex flex-col items-center text-center md:col-span-2 md:items-start md:text-left lg:col-span-1">
             <span className="inline-flex rounded-xl bg-white px-3 py-2 shadow-lg shadow-black/20">
               <Logo />
             </span>
@@ -254,14 +230,6 @@ export default function Footer() {
               Automate conversations, capture leads and close more sales, all from one WhatsApp
               platform.
             </p>
-
-            <span className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#25D366]/30 bg-[#25D366]/15 px-3 py-1.5 text-[11px] font-bold text-[#7CF0A8]">
-              <span className="relative flex h-2 w-2">
-                <span className="ft-ping absolute inset-0 rounded-full bg-[#25D366]" />
-                <span className="relative h-2 w-2 rounded-full bg-[#25D366]" />
-              </span>
-              Replying to customers right now
-            </span>
 
             <a
               href={WHATSAPP_LINK}
@@ -278,68 +246,7 @@ export default function Footer() {
               />
             </a>
 
-            {/* Live chat + Robot: large screens only */}
-            <div className="relative mt-8 hidden w-full max-w-xs pt-8 lg:block">
-              <div className="float absolute -top-2 right-2 z-10 w-[72px] [&_img]:h-auto [&_img]:w-full [&_svg]:h-auto [&_svg]:w-full">
-                <Robot />
-              </div>
-              <LiveChat />
-            </div>
-          </div>
-
-          {/* ===== Quick links + What you can do (side by side on mobile) ===== */}
-          <div className="grid grid-cols-2 gap-6 md:contents">
-            <nav aria-label="Footer" className="text-left md:text-left">
-              <p className="mb-2 text-sm font-extrabold text-white">Quick links</p>
-              <ul className="text-sm font-semibold">
-                {links.map(([label, href]) => (
-                  <li key={label}>
-                    <a
-                      href={href}
-                      className="group inline-flex min-h-[44px] items-center gap-1 text-white/75 transition-all duration-300 hover:translate-x-1 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300 motion-reduce:transition-none motion-reduce:hover:transform-none lg:min-h-[40px]"
-                    >
-                      <ChevronRight
-                        size={14}
-                        className="-ml-4 text-amber-300 opacity-0 transition-all duration-300 group-hover:ml-0 group-hover:opacity-100"
-                      />
-                      {label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-
-            <div className="text-left">
-              <p className="mb-2 text-sm font-extrabold text-white">What you can do</p>
-              <ul className="text-sm font-semibold text-white/75">
-                {abilities.map((a) => (
-                  <li key={a} className="flex min-h-[44px] items-center gap-2 lg:min-h-[40px]">
-                    <CheckCircle2 size={16} className="shrink-0 text-[#25D366]" />
-                    <span className="min-w-0">{a}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          {/* ===== Contact + socials ===== */}
-          <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-4 backdrop-blur md:col-span-2 lg:col-span-1 lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
-            <p className="mb-2 text-center text-sm font-extrabold text-white lg:text-left">
-              Get in touch
-            </p>
-            <div className="mx-auto max-w-sm md:max-w-md lg:mx-0 lg:max-w-none">
-              <ContactRow icon={Mail} href={`mailto:${EMAIL}`}>
-                {EMAIL}
-              </ContactRow>
-              <ContactRow icon={Phone} href={PHONE_HREF}>
-                {PHONE}
-              </ContactRow>
-              <ContactRow icon={Clock}>{HOURS}</ContactRow>
-              <ContactRow icon={MapPin}>{LOCATION}</ContactRow>
-            </div>
-
-            <div className="mt-4 flex items-center justify-center gap-3 lg:justify-start">
-              <span className="text-xs font-bold text-white/70">Follow us</span>
+            <div className="mt-5 flex items-center justify-center gap-3 md:justify-start">
               {socials.map(([Icon, name, href]) => (
                 <a
                   key={name}
@@ -353,6 +260,52 @@ export default function Footer() {
                 </a>
               ))}
             </div>
+          </div>
+
+          {/* ===== Quick links ===== */}
+          <nav aria-label="Footer" className="text-center md:text-left">
+            <p className="mb-3 text-sm font-extrabold text-white">Quick links</p>
+            {/* mobile: neat pills, md and up: simple list */}
+            <ul className="flex flex-wrap justify-center gap-2 text-sm font-semibold md:block">
+              {links.map(([label, href]) => (
+                <li key={label}>
+                  <a
+                    href={href}
+                    className="group inline-flex min-h-[44px] items-center gap-1 rounded-full border border-white/15 bg-white/[0.06] px-4 text-white/85 transition-all duration-300 hover:bg-white/15 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300 md:min-h-[40px] md:rounded-none md:border-0 md:bg-transparent md:px-0 md:text-white/75 md:hover:translate-x-1 md:hover:bg-transparent motion-reduce:transition-none motion-reduce:hover:transform-none"
+                  >
+                    <ChevronRight
+                      size={14}
+                      className="hidden text-amber-300 opacity-0 transition-all duration-300 md:-ml-4 md:block md:group-hover:ml-0 md:group-hover:opacity-100"
+                    />
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* ===== Contact ===== */}
+          <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-4 backdrop-blur md:p-5 lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
+            <p className="mb-1 text-center text-sm font-extrabold text-white md:text-left">
+              Get in touch
+            </p>
+            <div className="mx-auto max-w-xs md:mx-0 md:max-w-none">
+              <ContactRow icon={Mail} href={`mailto:${EMAIL}`}>
+                {EMAIL}
+              </ContactRow>
+              <ContactRow icon={Phone} href={PHONE_HREF}>
+                {PHONE}
+              </ContactRow>
+            </div>
+          </div>
+
+          {/* ===== Chat card + Robot (extra-large screens only) ===== */}
+          <div className="relative hidden pt-[68px] xl:block">
+            {/* Robot sits on top of the card, never covers the header */}
+            <div className="float absolute right-4 top-0 z-10 w-[64px] [&_img]:h-auto [&_img]:w-full [&_svg]:h-auto [&_svg]:w-full">
+              <Robot />
+            </div>
+            <LiveChat />
           </div>
         </div>
 
