@@ -569,8 +569,8 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Float over the lower edge, keeping the chart line visible. */}
-          <div className="relative z-20 -mt-3 flex items-end gap-1.5 sm:-mt-12 sm:ml-auto sm:w-[80%] sm:gap-4">
+          {/* On mobile, float the chat and robot just below the weekly leads heading. */}
+          <div className="relative z-20 -mt-16 flex items-center gap-1.5 sm:-mt-12 sm:ml-auto sm:w-[80%] sm:items-end sm:gap-4">
             <div className="float min-w-0 flex-1">
               <ChatCard />
             </div>
