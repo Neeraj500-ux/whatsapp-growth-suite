@@ -299,7 +299,7 @@ export default function Features() {
             </span>
           </h2>
 
-          <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-ink/75 sm:mt-5 sm:text-lg">
+          <p className="font-bold mx-auto mt-4 max-w-xl text-base leading-relaxed text-ink/75 sm:mt-5 sm:text-[19px]">
             Powerful tools to automate, manage and grow your business on WhatsApp.
           </p>
         </div>

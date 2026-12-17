@@ -74,7 +74,7 @@ export default function LeadPopup() {
               <CheckCircle2 size={36} />
             </div>
             <h2 className="mt-5 text-2xl font-extrabold text-slate-900">Thank You!</h2>
-            <p className="mt-2 text-sm text-slate-500">Your details have been submitted successfully.</p>
+            <p className="font-bold mt-2 text-[15px] text-slate-500">Your details have been submitted successfully.</p>
             <button type="button" onClick={() => setOpen(false)} className="mt-6 font-bold text-purple-700">
               Close
             </button>
@@ -86,7 +86,7 @@ export default function LeadPopup() {
               <h2 id="lead-popup-title" className="mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
                 Let's Talk Business.
               </h2>
-              <p className="mt-2 text-sm text-slate-500">Fill in your details and we'll get in touch.</p>
+              <p className="font-bold mt-2 text-[15px] text-slate-500">Fill in your details and we'll get in touch.</p>
             </div>
 
             <form

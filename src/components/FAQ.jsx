@@ -285,7 +285,7 @@ export default function FAQ() {
           </Reveal>
 
           <Reveal delay={240}>
-            <p className="mx-auto mt-3 max-w-md text-[15px] leading-relaxed text-ink/75 sm:text-lg lg:mx-0">
+            <p className="font-bold mx-auto mt-3 max-w-md text-base leading-relaxed text-ink/75 sm:text-[19px] lg:mx-0">
               Have questions? We've got answers.
             </p>
           </Reveal>

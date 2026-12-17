@@ -211,7 +211,7 @@ export default function Integrations() {
           </Reveal>
 
           <Reveal delay={200}>
-            <p className="mx-auto mt-3 max-w-2xl text-[15px] leading-relaxed text-ink/75 sm:mt-4 sm:text-lg">
+            <p className="font-bold mx-auto mt-3 max-w-2xl text-base leading-relaxed text-ink/75 sm:mt-4 sm:text-[19px]">
               Integrate Crewflow with the tools you already use.
             </p>
           </Reveal>

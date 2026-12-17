@@ -46,10 +46,10 @@ const socials = [
 ]
 
 /* Replace with your real details */
-const EMAIL = 'hello@yourbusiness.com'
-const PHONE = '+91 00000 00000'
-const PHONE_HREF = 'tel:+910000000000'
-const WHATSAPP_LINK = 'https://wa.me/910000000000?text=Hi%2C%20I%20want%20to%20know%20more'
+const EMAIL = 'crewcreative98@gmail.com'
+const PHONE = '+91 87438 58763'
+const PHONE_HREF = `tel:${PHONE.replace(/\s/g, '')}`
+const WHATSAPP_LINK = `https://wa.me/${PHONE.replace(/\D/g, '')}?text=Hi%2C%20I%20want%20to%20know%20more`
 
 /* Legal pages: put your real page links here */
 const legal = [
@@ -222,8 +222,9 @@ export default function Footer() {
         <div className="grid items-start gap-10 md:grid-cols-2 md:gap-x-10 lg:grid-cols-[1.3fr_0.7fr_1fr] xl:grid-cols-[1.2fr_0.65fr_0.95fr_1fr] xl:gap-x-8">
           {/* ===== Brand ===== */}
           <div className="flex flex-col items-center text-center md:col-span-2 md:items-start md:text-left lg:col-span-1">
+            {/* white pill so the CF logo + purple text stay readable on the dark footer */}
             <span className="inline-flex rounded-xl bg-white px-3 py-2 shadow-lg shadow-black/20">
-              <Logo />
+              <Logo size={52} />
             </span>
 
             <p className="mt-4 max-w-sm text-[14px] leading-relaxed text-white/75 sm:text-[15px]">
