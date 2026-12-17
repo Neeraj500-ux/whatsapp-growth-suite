@@ -43,7 +43,7 @@ const links = [
 
 /* What the product does (plain list, no links) */
 const abilities = [
-  'Auto-reply on WhatsApp',
+  'Auto replies',
   'Capture leads',
   'Manage customers',
   'Run campaigns',
@@ -311,11 +311,11 @@ export default function Footer() {
 
             <div className="text-left">
               <p className="mb-2 text-sm font-extrabold text-white">What you can do</p>
-              <ul className="space-y-2.5 pt-1 text-[13px] font-semibold text-white/75 sm:text-sm">
+              <ul className="text-sm font-semibold text-white/75">
                 {abilities.map((a) => (
-                  <li key={a} className="flex items-start gap-2">
-                    <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-[#25D366]" />
-                    <span>{a}</span>
+                  <li key={a} className="flex min-h-[44px] items-center gap-2 lg:min-h-[40px]">
+                    <CheckCircle2 size={16} className="shrink-0 text-[#25D366]" />
+                    <span className="min-w-0">{a}</span>
                   </li>
                 ))}
               </ul>
@@ -389,10 +389,10 @@ export default function Footer() {
 
       {/* ===== Big brand name at the very bottom ===== */}
       <div
-        className="relative select-none overflow-hidden px-2 pb-[env(safe-area-inset-bottom,0px)] pt-4 text-center sm:pt-6"
+        className="relative select-none overflow-hidden px-3 pb-[env(safe-area-inset-bottom,0px)] pt-4 text-center sm:pt-6"
         aria-hidden="true"
       >
-        <p className="ft-name text-[22vw] font-extrabold leading-[0.85] tracking-tight sm:text-[19vw] lg:text-[15rem]">
+        <p className="ft-name whitespace-nowrap text-[min(17.5vw,16rem)] font-extrabold leading-[0.85] tracking-tight">
           Crewflow
         </p>
       </div>
