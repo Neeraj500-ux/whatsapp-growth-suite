@@ -50,7 +50,7 @@ export default function CTA() {
             href={WHATSAPP_LINK}
             target="_blank"
             rel="noopener noreferrer"
-            className="group mt-6 inline-flex min-h-[48px] items-center justify-center gap-3 rounded-full bg-[#25D366] py-3 pl-5 pr-4 font-extrabold text-[#053B29] shadow-lg transition hover:-translate-y-0.5 hover:bg-[#42E780] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transform-none"
+            className="group mt-6 inline-flex min-h-[48px] items-center justify-center gap-3 rounded-full bg-[#25D366] py-3 pl-5 pr-4 font-extrabold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-[#42E780] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transform-none"
           >
             <WhatsAppIcon size={22} />
             Chat on WhatsApp
