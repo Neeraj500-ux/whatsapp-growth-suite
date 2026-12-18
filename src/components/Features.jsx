@@ -153,13 +153,15 @@ function Card({ className = '', dark = false, delay = 0, children }) {
 
 function Head({
   icon: Icon,
+  title,
+  wide = false,
   tag,
   tile = waTile,
   tagClass = 'bg-[#E7FFDB] text-[#075E54]',
   float = true
 }) {
   return (
-    <div className="relative flex items-center justify-between">
+    <div className="relative grid grid-cols-[auto_1fr] items-center gap-x-3 sm:grid-cols-[1fr_auto] sm:gap-y-5">
       <span className={float ? 'fx-float' : ''}>
         <span
           className={`grid h-12 w-12 place-items-center rounded-2xl shadow-sm ring-1 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105 sm:h-14 sm:w-14 ${tile}`}
@@ -167,7 +169,10 @@ function Head({
           <Icon size={24} strokeWidth={1.8} />
         </span>
       </span>
-      <span className={`rounded-full px-2.5 py-1 text-[10px] font-extrabold tracking-wider ${tagClass}`}>{tag}</span>
+      <span className={`hidden rounded-full px-2.5 py-1 text-[10px] font-extrabold tracking-wider sm:block ${tagClass}`}>{tag}</span>
+      <h3 className={`text-left text-[clamp(1rem,5vw,1.25rem)] font-extrabold leading-tight sm:col-span-2 ${wide ? 'sm:text-2xl' : 'sm:text-xl'}`}>
+        {title}
+      </h3>
     </div>
   )
 }
@@ -481,12 +486,13 @@ export default function Features() {
             <div className="relative">
               <Head
                 icon={WhatsAppIcon}
+                title="WhatsApp Automation"
+                wide
                 tag="AUTOMATION"
                 tile="bg-[#25D366] text-white ring-white/30"
                 tagClass="bg-white/15 text-white"
                 float={false}
               />
-              <h3 className="mt-5 text-xl font-extrabold leading-tight sm:text-2xl">WhatsApp Automation</h3>
               <p className="mt-2 text-sm leading-relaxed text-white/80 sm:text-[15px]">
                 Automate your conversations, replies and business workflows.
               </p>
@@ -498,8 +504,7 @@ export default function Features() {
 
           {/* 2 - AI Agents */}
           <Card delay={120}>
-            <Head icon={Bot} tag="AI POWERED" />
-            <h3 className="mt-5 text-lg font-extrabold leading-tight sm:text-xl">AI Agents</h3>
+            <Head icon={Bot} title="AI Agents" tag="AI POWERED" />
             <p className="mt-1.5 text-[13px] leading-relaxed text-ink/75 sm:text-sm">
               Use AI to answer customer queries and assist 24/7.
             </p>
@@ -510,8 +515,7 @@ export default function Features() {
 
           {/* 3 - Bulk Messaging */}
           <Card delay={80}>
-            <Head icon={Send} tag="BROADCAST" />
-            <h3 className="mt-5 text-lg font-extrabold leading-tight sm:text-xl">Bulk Messaging</h3>
+            <Head icon={Send} title="Bulk Messaging" tag="BROADCAST" />
             <p className="mt-1.5 text-[13px] leading-relaxed text-ink/75 sm:text-sm">
               Send updates, offers and announcements to your customers.
             </p>
@@ -522,8 +526,7 @@ export default function Features() {
 
           {/* 4 - Automated Follow-ups */}
           <Card delay={160}>
-            <Head icon={CalendarCheck} tag="FOLLOW-UPS" />
-            <h3 className="mt-5 text-lg font-extrabold leading-tight sm:text-xl">Automated Follow-ups</h3>
+            <Head icon={CalendarCheck} title="Automated Follow-ups" tag="FOLLOW-UPS" />
             <p className="mt-1.5 text-[13px] leading-relaxed text-ink/75 sm:text-sm">
               Never miss a lead. Set scheduled follow-ups and reminders.
             </p>
@@ -534,8 +537,7 @@ export default function Features() {
 
           {/* 5 - CRM Integration */}
           <Card delay={240}>
-            <Head icon={Users} tag="CRM" />
-            <h3 className="mt-5 text-lg font-extrabold leading-tight sm:text-xl">CRM Integration</h3>
+            <Head icon={Users} title="CRM Integration" tag="CRM" />
             <p className="mt-1.5 text-[13px] leading-relaxed text-ink/75 sm:text-sm">
               Manage your leads, customers and deals in a simple CRM.
             </p>
@@ -549,11 +551,12 @@ export default function Features() {
             <div>
               <Head
                 icon={Layers}
+                title="Google Sheets Integration"
+                wide
                 tag="SYNC"
                 tile="bg-green-100 text-green-700 ring-green-200 group-hover:bg-[#188038] group-hover:text-white"
                 tagClass="bg-green-100 text-green-700"
               />
-              <h3 className="mt-5 text-xl font-extrabold leading-tight sm:text-2xl">Google Sheets Integration</h3>
               <p className="mt-2 text-sm leading-relaxed text-ink/75 sm:text-[15px]">
                 Sync your leads, chats and customer data with Google Sheets.
               </p>

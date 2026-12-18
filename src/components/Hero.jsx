@@ -206,7 +206,7 @@ function Dashboard() {
             </div>
           </div>
 
-          <div className="mt-2 flex items-center justify-between gap-2 text-[9px] font-semibold text-ink/60 sm:mt-3 sm:text-[10px]">
+          <div className="mt-3 hidden items-center justify-between gap-2 text-[10px] font-semibold text-ink/60 sm:flex">
             <span className="truncate">Leads this week</span>
             <span className="flex shrink-0 items-center gap-1.5">
               <span className="inline-flex items-center gap-1 rounded-full bg-green-50 px-1.5 py-0.5 font-bold text-green-600">
@@ -215,46 +215,6 @@ function Dashboard() {
               <span className="rounded bg-brand-light px-1.5 py-0.5 text-brand-dark">7 days</span>
             </span>
           </div>
-
-          {/* Mobile chart (shorter crop so the card takes less height) */}
-          <svg
-            viewBox="-6 0 252 70"
-            className="mt-1 w-full overflow-visible sm:hidden"
-            aria-hidden="true"
-          >
-            <defs>
-              <linearGradient id="heroGraphM" x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0" stopColor="rgb(124 58 237)" stopOpacity=".28" />
-                <stop offset="1" stopColor="rgb(124 58 237)" stopOpacity="0" />
-              </linearGradient>
-            </defs>
-            {[22, 44].map((y) => (
-              <line
-                key={y}
-                x1="0"
-                x2="238"
-                y1={y}
-                y2={y}
-                stroke="rgb(124 58 237)"
-                strokeOpacity=".1"
-                strokeDasharray="3 4"
-              />
-            ))}
-            <path
-              d="M0 60 L30 50 L60 54 L90 36 L120 43 L150 27 L180 33 L210 14 L234 8 L234 70 L0 70Z"
-              fill="url(#heroGraphM)"
-            />
-            <path
-              d="M0 60 L30 50 L60 54 L90 36 L120 43 L150 27 L180 33 L210 14 L234 8"
-              fill="none"
-              stroke="rgb(124 58 237)"
-              strokeWidth="3"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            <circle cx="234" cy="8" r="8" fill="rgb(250 204 21)" fillOpacity=".25" />
-            <circle cx="234" cy="8" r="4.5" fill="rgb(250 204 21)" stroke="rgb(249 115 22)" strokeWidth="2" />
-          </svg>
 
           {/* Chart for sm and up */}
           <svg
@@ -568,12 +528,12 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* On mobile, float the chat and robot just below the weekly leads heading. */}
-          <div className="relative z-20 -mt-16 flex items-center gap-1.5 sm:-mt-12 sm:ml-auto sm:w-[80%] sm:items-end sm:gap-4">
+          {/* On mobile, float the chat and robot just below the lead and conversion cards. */}
+          <div className="relative z-20 -mt-1 flex items-center gap-1.5 sm:-mt-12 sm:ml-auto sm:w-[80%] sm:items-end sm:gap-4">
             <div className="float min-w-0 flex-1">
               <ChatCard />
             </div>
-            <div className="float w-[26%] shrink-0 sm:w-[30%]" style={{ animationDelay: '-2s' }}>
+            <div className="float relative -top-8 w-[26%] shrink-0 sm:top-0 sm:w-[30%]" style={{ animationDelay: '-2s' }}>
               <Robot />
             </div>
           </div>

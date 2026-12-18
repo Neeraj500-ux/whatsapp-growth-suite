@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowRight, ChevronDown, MessageCircleQuestion, Sparkles } from 'lucide-react'
+import { ArrowRight, ChevronDown, Sparkles } from 'lucide-react'
 import { GET_STARTED_URL } from '../links'
 
 const faqs = [
@@ -26,20 +26,15 @@ const faqs = [
 /* All of them switch off for people who prefer reduced motion.        */
 /* ------------------------------------------------------------------ */
 const css = `
-@keyframes fq-float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-5px) } }
 @keyframes fq-blob  { 0%,100% { transform: translate(0,0) scale(1) } 50% { transform: translate(24px,-18px) scale(1.1) } }
-@keyframes fq-ping  { 0% { transform: scale(1); opacity: .5 } 80%,100% { transform: scale(1.7); opacity: 0 } }
 @keyframes fq-gradient { 0%,100% { background-position: 0% 50% } 50% { background-position: 100% 50% } }
 
-.fq-float    { animation: fq-float 3.4s ease-in-out infinite }
 .fq-blob     { animation: fq-blob 12s ease-in-out infinite }
 .fq-blob-2   { animation: fq-blob 15s ease-in-out infinite reverse }
-.fq-ping     { animation: fq-ping 2.2s cubic-bezier(0,0,.2,1) infinite }
 .fq-gradient { background-size: 200% 100%; animation: fq-gradient 5s ease-in-out infinite }
 
 @media (prefers-reduced-motion: reduce) {
-  .fq-float, .fq-blob, .fq-blob-2, .fq-ping, .fq-gradient { animation: none !important }
-  .fq-ping { display: none }
+  .fq-blob, .fq-blob-2, .fq-gradient { animation: none !important }
 }
 `
 
@@ -241,19 +236,7 @@ export default function FAQ() {
             </span>
           </Reveal>
 
-          <div className="mt-5 flex items-center justify-center gap-3 text-center sm:mt-0 sm:block lg:text-left">
-            <Reveal delay={80} className="shrink-0">
-              <span className="relative mx-auto flex sm:mt-5 sm:inline-flex lg:mx-0">
-                <span
-                  className="fq-ping absolute inset-0 rounded-xl bg-brand/30 sm:rounded-2xl"
-                  aria-hidden="true"
-                />
-                <span className="fq-float relative grid h-9 w-9 place-items-center rounded-xl bg-brand-light text-brand shadow-sm ring-1 ring-brand/10 sm:h-16 sm:w-16 sm:rounded-2xl">
-                  <MessageCircleQuestion className="h-5 w-5 sm:h-[30px] sm:w-[30px]" aria-hidden="true" />
-                </span>
-              </span>
-            </Reveal>
-
+          <div className="mt-5 sm:mt-0">
             <Reveal delay={160}>
               <h2 className="whitespace-nowrap text-[clamp(0.9375rem,6.7vw_-_6px,2.25rem)] font-extrabold leading-[1.2] text-ink sm:mt-4 sm:whitespace-normal sm:text-4xl sm:leading-[1.2]">
                 <span className="sm:block">Frequently Asked{' '}</span>

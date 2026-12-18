@@ -499,11 +499,6 @@ export default function Pricing() {
             </h2>
           </Reveal>
 
-          <Reveal delay={200}>
-            <p className="font-bold mx-auto mt-3 max-w-2xl text-base leading-relaxed text-ink/75 sm:mt-4 sm:text-[19px]">
-              Simple and flexible plans for businesses of all sizes.
-            </p>
-          </Reveal>
         </div>
 
         {/* Plans: 1 column on mobile, 3 on large screens */}
