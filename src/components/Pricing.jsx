@@ -7,6 +7,7 @@ import {
   Crown,
   Sparkles,
   Star,
+  Zap,
 } from 'lucide-react'
 import { openLeadForm } from '../leadForm'
 import WhatsAppIcon from './WhatsAppIcon'
@@ -16,6 +17,7 @@ const plans = [
     name: 'With Bot Plan',
     icon: Bot,
     amount: 499,
+    apiCalls: '2,000',
     tagline: 'Best for getting started with a bot.',
     items: ['One WhatsApp API number', 'Create AI agents + Bot', 'Bulk messaging'],
     note: 'Minimum 3 months purchase required.',
@@ -24,6 +26,7 @@ const plans = [
     name: 'Standard Plan',
     icon: Star,
     amount: 749,
+    apiCalls: '5,000',
     tagline: 'For growing teams that need automation.',
     items: [
       'Automation support',
@@ -37,6 +40,7 @@ const plans = [
     name: 'Premium Plan',
     icon: Crown,
     amount: 999,
+    apiCalls: '10,000',
     tagline: 'For businesses that want it all.',
     featured: true,
     lead: 'Everything in Standard, plus:',
@@ -226,7 +230,7 @@ function PlanCard({ plan, index }) {
             ? 'pr-glow bg-gradient-to-b from-brand-dark to-brand ring-2 ring-yellow-300/60 lg:pb-7'
             : 'border border-brand/15 bg-white shadow-card hover:border-brand/40 hover:shadow-xl hover:shadow-brand/15'
         }`}
-        aria-label={`${plan.name}, ₹${plan.amount} per month`}
+        aria-label={`${plan.name}, ₹${plan.amount} per month, ${plan.apiCalls} API calls`}
       >
         {/* Accent line that grows on hover (regular cards) */}
         {!featured && (
@@ -301,6 +305,20 @@ function PlanCard({ plan, index }) {
               ₹{price}
             </span>
             <span className="text-sm font-semibold text-ink/70"> /month</span>
+          </p>
+
+          {/* API calls included in the plan */}
+          <p className="mt-3 flex items-center justify-center gap-2 rounded-xl bg-brand-light px-3 py-2 text-sm font-extrabold text-brand-dark ring-1 ring-brand/10">
+            <Zap
+              size={16}
+              className="shrink-0 text-orange-500"
+              fill="currentColor"
+              aria-hidden="true"
+            />
+            <span>
+              {plan.apiCalls} API calls
+              <span className="font-semibold text-ink/60"> /month</span>
+            </span>
           </p>
 
           {plan.lead && <p className="mt-4 text-sm font-extrabold text-ink">{plan.lead}</p>}
