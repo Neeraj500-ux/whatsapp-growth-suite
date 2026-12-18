@@ -51,12 +51,6 @@ const PHONE = '+91 87438 58763'
 const PHONE_HREF = `tel:${PHONE.replace(/\s/g, '')}`
 const WHATSAPP_LINK = `https://wa.me/${PHONE.replace(/\D/g, '')}?text=Hi%2C%20I%20want%20to%20know%20more`
 
-/* Legal pages: put your real page links here */
-const legal = [
-  ['Privacy Policy', '#'],
-  ['Terms of Service', '#'],
-]
-
 /* Floating chat icons: [left %, size px, duration s, delay s, icon] */
 const bubbles = [
   [6, 34, 11, 0, 'chat'],
@@ -312,21 +306,9 @@ export default function Footer() {
 
         {/* ===== Bottom bar ===== */}
         <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-5 md:flex-row">
-          <div className="order-2 flex flex-col items-center gap-1 text-center text-xs text-white/60 sm:flex-row sm:gap-4 md:order-1">
-            <p>© {new Date().getFullYear()} Crewflow. All rights reserved.</p>
-            <ul className="flex items-center gap-4">
-              {legal.map(([label, href]) => (
-                <li key={label}>
-                  <a
-                    href={href}
-                    className="inline-flex min-h-[36px] items-center transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300"
-                  >
-                    {label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <p className="order-2 text-center text-xs text-white/60 md:order-1">
+            © {new Date().getFullYear()} Crewflow. All rights reserved.
+          </p>
 
           <button
             type="button"

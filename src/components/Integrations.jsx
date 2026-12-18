@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { Code2, Globe, Layers, MessageCircle, Sparkles, Table2 } from 'lucide-react'
+import { Code2, Globe, Layers, Sparkles, Table2 } from 'lucide-react'
+import Logo from './Logo'
 
 const tools = [
   {
@@ -35,20 +36,18 @@ const tools = [
 const css = `
 @keyframes ig-float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-4px) } }
 @keyframes ig-blob  { 0%,100% { transform: translate(0,0) scale(1) } 50% { transform: translate(24px,-18px) scale(1.1) } }
-@keyframes ig-ping  { 0% { transform: scale(1); opacity: .55 } 80%,100% { transform: scale(1.9); opacity: 0 } }
 @keyframes ig-gradient { 0%,100% { background-position: 0% 50% } 50% { background-position: 100% 50% } }
 @keyframes ig-flow  { 0% { top: 0; opacity: 0 } 15% { opacity: 1 } 85% { opacity: 1 } 100% { top: calc(100% - 6px); opacity: 0 } }
 
 .ig-float    { animation: ig-float 3.4s ease-in-out infinite }
 .ig-blob     { animation: ig-blob 12s ease-in-out infinite }
 .ig-blob-2   { animation: ig-blob 15s ease-in-out infinite reverse }
-.ig-ping     { animation: ig-ping 2s cubic-bezier(0,0,.2,1) infinite }
 .ig-gradient { background-size: 200% 100%; animation: ig-gradient 5s ease-in-out infinite }
 .ig-flow     { animation: ig-flow 1.8s ease-in-out infinite }
 
 @media (prefers-reduced-motion: reduce) {
-  .ig-float, .ig-blob, .ig-blob-2, .ig-ping, .ig-gradient, .ig-flow { animation: none !important }
-  .ig-ping, .ig-flow { display: none }
+  .ig-float, .ig-blob, .ig-blob-2, .ig-gradient, .ig-flow { animation: none !important }
+  .ig-flow { display: none }
 }
 `
 
@@ -219,20 +218,10 @@ export default function Integrations() {
 
         {/* Hub: our product at the centre, a live signal flowing down to the tools */}
         <Reveal delay={150} className="mt-8 flex flex-col items-center sm:mt-10">
-          <div className="relative inline-flex items-center gap-3 rounded-2xl border border-brand/15 bg-white px-4 py-3 shadow-card">
-            <span className="relative inline-flex shrink-0">
-              <span
-                className="ig-ping absolute inset-0 rounded-xl bg-[#25D366]"
-                aria-hidden="true"
-              />
-              <span className="relative grid h-10 w-10 place-items-center rounded-xl bg-[#25D366] text-white">
-                <MessageCircle size={20} aria-hidden="true" />
-              </span>
-            </span>
-            <span className="text-sm font-extrabold text-ink sm:text-base">
-              Crewflow
-            </span>
-          </div>
+          <Logo
+            size={44}
+            className="relative rounded-2xl border border-brand/15 bg-white px-4 py-3 shadow-card"
+          />
 
           <span
             className="relative block h-8 w-px bg-gradient-to-b from-brand/40 to-brand/10 sm:h-10"
