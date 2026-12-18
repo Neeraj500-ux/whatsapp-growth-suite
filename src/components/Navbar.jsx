@@ -1,5 +1,6 @@
 import { LogIn } from 'lucide-react'
 import Logo from './Logo'
+import { GET_STARTED_URL } from '../links'
 
 export default function Navbar() {
   return (
@@ -9,7 +10,7 @@ export default function Navbar() {
         <Logo size={44} className="min-w-0 shrink-0" />
 
         <a
-          href="https://crewflow.creative-crew.in/get-started"
+          href={GET_STARTED_URL}
           aria-label="Login"
           className="flex items-center gap-2 rounded-xl border border-brand/15 px-3 py-2.5 text-sm font-semibold text-brand transition hover:bg-brand/5 sm:px-4"
         >

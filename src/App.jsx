@@ -8,7 +8,6 @@ import Integrations from './components/Integrations'
 import FAQ from './components/FAQ'
 import CTA from './components/CTA'
 import Footer from './components/Footer'
-import LeadPopup from './components/LeadPopup'
 
 export default function App() {
   return (
@@ -27,7 +26,6 @@ export default function App() {
       </main>
 
       <Footer />
-      <LeadPopup />
     </>
   )
 }

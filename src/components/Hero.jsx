@@ -10,7 +10,7 @@ import {
   Zap,
 } from 'lucide-react'
 import Robot from './Robot'
-import { openLeadForm } from '../leadForm'
+import { GET_STARTED_URL } from '../links'
 
 /* Real WhatsApp logo (single-color SVG, inherits text color) */
 function WhatsAppIcon({ size = 24, className = '' }) {
@@ -492,9 +492,8 @@ export default function Hero() {
 
           {/* Buttons */}
           <div className="mt-4 flex flex-col gap-2.5 sm:mt-8 sm:flex-row sm:justify-center sm:gap-3 lg:justify-start">
-            <button
-              type="button"
-              onClick={openLeadForm}
+            <a
+              href={GET_STARTED_URL}
               className="group relative inline-flex min-h-[46px] w-full items-center justify-center gap-3 overflow-hidden rounded-full bg-gradient-to-r from-brand-dark via-brand to-brand-dark bg-[length:200%_100%] py-2.5 pl-7 pr-3 text-base font-extrabold text-white shadow-lg shadow-brand/30 transition-all duration-500 hover:-translate-y-0.5 hover:bg-right hover:shadow-xl hover:shadow-brand/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand active:translate-y-0 sm:min-h-[48px] sm:w-auto sm:py-3.5 sm:pr-3.5 sm:text-[17px]"
             >
               {/* shine sweep */}
@@ -503,7 +502,7 @@ export default function Hero() {
               <span className="relative grid h-8 w-8 place-items-center rounded-full bg-white text-brand-dark transition-transform duration-300 group-hover:translate-x-0.5">
                 <ArrowRight size={17} />
               </span>
-            </button>
+            </a>
 
             <a
               href="#pricing"

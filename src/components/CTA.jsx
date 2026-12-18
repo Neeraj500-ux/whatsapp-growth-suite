@@ -1,5 +1,5 @@
 import { ArrowRight, CheckCheck, EllipsisVertical, Phone } from 'lucide-react'
-import { openLeadForm } from '../leadForm'
+import { GET_STARTED_URL } from '../links'
 import WhatsAppIcon from './WhatsAppIcon'
 
 function ChatPreview() {
@@ -46,15 +46,14 @@ export default function CTA() {
           <p className="mt-3 text-base font-semibold leading-relaxed text-white/90 sm:text-[17px]">
             Start automating, managing leads and closing more sales today.
           </p>
-          <button
-            type="button"
-            onClick={openLeadForm}
+          <a
+            href={GET_STARTED_URL}
             className="group mt-6 inline-flex min-h-[48px] items-center justify-center gap-3 rounded-full bg-white py-3 pl-5 pr-4 font-extrabold text-brand-dark shadow-lg transition hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transform-none"
           >
             <WhatsAppIcon size={22} className="text-[#128C56]" />
             Get Started Today
             <ArrowRight size={18} className="transition-transform motion-safe:group-hover:translate-x-1" />
-          </button>
+          </a>
         </div>
         <div className="relative md:mt-8 md:self-end">
           <ChatPreview />

@@ -11,7 +11,7 @@ import {
   Users,
   Zap,
 } from 'lucide-react'
-import { openLeadForm } from '../leadForm'
+import { GET_STARTED_URL } from '../links'
 
 /* Real WhatsApp logo (same one used in Hero / Features) */
 function WhatsAppIcon({ size = 24, className = '', strokeWidth, ...rest }) {
@@ -390,9 +390,8 @@ export default function HowItWorks() {
         {/* Bottom CTA */}
         <Reveal delay={150} className="mt-9 sm:mt-12">
           <div className="flex flex-col items-center justify-center gap-3 text-center sm:flex-row sm:gap-5">
-            <button
-              type="button"
-              onClick={openLeadForm}
+            <a
+              href={GET_STARTED_URL}
               className="group relative inline-flex min-h-[48px] w-full max-w-xs items-center justify-center gap-3 overflow-hidden rounded-full bg-gradient-to-r from-brand-dark via-brand to-brand-dark bg-[length:200%_100%] py-3 pl-7 pr-3 text-[15px] font-extrabold text-white shadow-lg shadow-brand/30 transition-all duration-500 hover:-translate-y-0.5 hover:bg-right hover:shadow-xl hover:shadow-brand/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:w-auto sm:max-w-none"
             >
               <span
@@ -403,7 +402,7 @@ export default function HowItWorks() {
               <span className="relative grid h-8 w-8 place-items-center rounded-full bg-white text-brand-dark transition-transform duration-300 group-hover:translate-x-0.5 motion-reduce:transition-none">
                 <ArrowRight size={17} aria-hidden="true" />
               </span>
-            </button>
+            </a>
           </div>
         </Reveal>
       </div>

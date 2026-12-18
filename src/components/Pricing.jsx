@@ -9,7 +9,7 @@ import {
   Star,
   Zap,
 } from 'lucide-react'
-import { openLeadForm } from '../leadForm'
+import { GET_STARTED_URL } from '../links'
 import WhatsAppIcon from './WhatsAppIcon'
 
 const plans = [
@@ -179,11 +179,10 @@ function Reveal({ children, delay = 0, className = '' }) {
 /* ------------------------------------------------------------------ */
 /* Yellow "Get Started" button (used on every plan card)               */
 /* ------------------------------------------------------------------ */
-function YellowButton({ featured, children, onClick }) {
+function YellowButton({ featured, children }) {
   return (
-    <button
-      type="button"
-      onClick={onClick}
+    <a
+      href={GET_STARTED_URL}
       className={`group/btn relative flex min-h-[50px] w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-yellow-300 via-amber-300 to-yellow-400 px-6 py-3 text-[15px] font-extrabold text-brand-dark ring-1 ring-amber-400/70 transition-all duration-300 hover:-translate-y-0.5 hover:brightness-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${
         featured
           ? 'pr-btn-glow'
@@ -202,7 +201,7 @@ function YellowButton({ featured, children, onClick }) {
       >
         <ArrowRight size={15} className={featured ? 'pr-arrow' : ''} />
       </span>
-    </button>
+    </a>
   )
 }
 
@@ -348,7 +347,7 @@ function PlanCard({ plan, index }) {
 
           {/* mt-auto pins the button to the bottom so all cards line up */}
           <div className="mt-auto pt-5">
-            <YellowButton featured={featured} onClick={openLeadForm}>
+            <YellowButton featured={featured}>
               Get Started
             </YellowButton>
           </div>
@@ -394,9 +393,8 @@ function HelpBanner() {
             Talk to our team and we'll help you pick the right one.
           </p>
 
-          <button
-            type="button"
-            onClick={openLeadForm}
+          <a
+            href={GET_STARTED_URL}
             className="group relative mt-5 inline-flex min-h-[48px] w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-yellow-300 via-amber-300 to-yellow-400 px-7 py-3 text-[15px] font-extrabold text-brand-dark shadow-lg shadow-black/20 transition-all duration-300 hover:-translate-y-0.5 hover:brightness-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:w-auto"
           >
             <span
@@ -409,7 +407,7 @@ function HelpBanner() {
               className="relative transition-transform duration-300 group-hover:translate-x-0.5 motion-reduce:transition-none"
               aria-hidden="true"
             />
-          </button>
+          </a>
         </div>
 
         {/* Live chat preview (decorative) */}
