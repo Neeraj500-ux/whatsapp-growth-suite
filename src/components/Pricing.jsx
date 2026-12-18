@@ -20,7 +20,6 @@ const plans = [
     apiCalls: '2,000',
     tagline: 'Best for getting started with a bot.',
     items: ['One WhatsApp API number', 'Create AI agents + Bot', 'Bulk messaging'],
-    note: 'Minimum 3 months purchase required.',
   },
   {
     name: 'Standard Plan',
