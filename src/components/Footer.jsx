@@ -10,6 +10,7 @@ import {
 import Logo from './Logo'
 import Robot from './Robot'
 import WhatsAppIcon from './WhatsAppIcon'
+import { PHONE, WHATSAPP_LINK } from '../links'
 
 const links = [
   ['Features', '#features'],
@@ -21,9 +22,7 @@ const links = [
 
 /* Replace with your real details */
 const EMAIL = 'crewcreative98@gmail.com'
-const PHONE = '+91 87438 58763'
 const PHONE_HREF = `tel:${PHONE.replace(/\s/g, '')}`
-const WHATSAPP_LINK = `https://wa.me/${PHONE.replace(/\D/g, '')}?text=Hi%2C%20I%20want%20to%20know%20more`
 
 /* Floating chat icons: [left %, size px, duration s, delay s, icon] */
 const bubbles = [
