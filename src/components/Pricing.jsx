@@ -5,11 +5,11 @@ import {
   CalendarClock,
   Check,
   Crown,
-  MessageCircle,
   Sparkles,
   Star,
 } from 'lucide-react'
 import { openLeadForm } from '../leadForm'
+import WhatsAppIcon from './WhatsAppIcon'
 
 const plans = [
   {
@@ -366,7 +366,7 @@ function HelpBanner() {
               aria-hidden="true"
             />
             <span className="relative grid h-12 w-12 place-items-center rounded-2xl bg-[#25D366] text-white shadow-md">
-              <MessageCircle size={24} aria-hidden="true" />
+              <WhatsAppIcon size={24} />
             </span>
           </span>
 
@@ -397,7 +397,7 @@ function HelpBanner() {
 
         {/* Live chat preview (decorative) */}
         <div
-          className="mx-auto w-full max-w-xs space-y-2.5 rounded-2xl border border-white/15 bg-white/10 p-3.5 backdrop-blur-sm md:mx-0 md:w-64"
+          className="mx-auto w-full max-w-xs space-y-2.5 rounded-2xl border border-white/15 bg-[#ECE5DD] bg-[url('/pricing-chat.svg')] p-3.5 md:mx-0 md:w-64"
           aria-hidden="true"
         >
           <div className="pr-bubble flex justify-end" style={{ animationDelay: '0.2s' }}>

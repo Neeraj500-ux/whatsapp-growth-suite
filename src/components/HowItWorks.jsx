@@ -1,39 +1,88 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowRight, BarChart3, Bot, ChevronRight, Filter, MessageCircle, Sparkles } from 'lucide-react'
+import {
+  ArrowRight,
+  BadgeCheck,
+  BellRing,
+  Bot,
+  CalendarCheck,
+  ChevronRight,
+  Sparkles,
+  TrendingUp,
+  Users,
+  Zap,
+} from 'lucide-react'
 import { openLeadForm } from '../leadForm'
 
+/* Real WhatsApp logo (same one used in Hero / Features) */
+function WhatsAppIcon({ size = 24, className = '', strokeWidth, ...rest }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      width={size}
+      height={size}
+      fill="currentColor"
+      className={className}
+      aria-hidden="true"
+      {...rest}
+    >
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+    </svg>
+  )
+}
+
+/*
+  Each step has:
+  - icon:      main icon that matches the step content
+  - badge:     small secondary icon shown on the corner chip
+  - gradient:  premium gradient for the icon tile
+  - glow:      soft colored glow behind the tile
+  - badgeText: color of the corner chip icon
+*/
 const steps = [
   {
-    icon: MessageCircle,
+    icon: WhatsAppIcon,
+    badge: BellRing,
     title: 'Get a Message',
     text: 'Customers reach you on WhatsApp.',
     tag: 'New leads',
     number: '01',
-    color: 'bg-[#25D366] text-white ring-green-200',
+    gradient: 'from-[#34E07F] via-[#25D366] to-[#128C7E]',
+    glow: 'bg-[#25D366]',
+    badgeText: 'text-[#128C7E]',
   },
   {
     icon: Bot,
+    badge: Zap,
     title: 'Auto Respond',
     text: 'AI or automated replies handle queries instantly.',
     tag: 'AI automation',
     number: '02',
-    color: 'bg-brand-light text-brand-dark ring-brand/10',
+    gradient: 'from-violet-400 via-brand to-brand-dark',
+    glow: 'bg-brand',
+    badgeText: 'text-amber-500',
   },
   {
-    icon: Filter,
+    icon: Users,
+    badge: CalendarCheck,
     title: 'Manage & Nurture',
     text: 'Track leads, set follow-ups and move them in your CRM.',
     tag: 'Lead management',
     number: '03',
-    color: 'bg-amber-100 text-orange-600 ring-amber-200',
+    gradient: 'from-amber-300 via-orange-400 to-orange-600',
+    glow: 'bg-orange-400',
+    badgeText: 'text-orange-600',
   },
   {
-    icon: BarChart3,
+    icon: TrendingUp,
+    badge: BadgeCheck,
     title: 'Close & Grow',
     text: 'Convert leads into customers and grow your business.',
     tag: 'Growth',
     number: '04',
-    color: 'bg-green-100 text-green-700 ring-green-200',
+    gradient: 'from-emerald-300 via-emerald-500 to-teal-700',
+    glow: 'bg-emerald-500',
+    badgeText: 'text-emerald-600',
   },
 ]
 
@@ -42,17 +91,21 @@ const steps = [
 /* All of them switch off for people who prefer reduced motion.        */
 /* ------------------------------------------------------------------ */
 const css = `
-@keyframes hw-float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-4px) } }
+@keyframes hw-float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-3px) } }
 @keyframes hw-blob  { 0%,100% { transform: translate(0,0) scale(1) } 50% { transform: translate(24px,-18px) scale(1.1) } }
 @keyframes hw-gradient { 0%,100% { background-position: 0% 50% } 50% { background-position: 100% 50% } }
+@keyframes hw-halo { 0% { transform: scale(1); opacity: .45 } 100% { transform: scale(1.45); opacity: 0 } }
+@keyframes hw-badge { 0%,100% { transform: translateY(0) scale(1) } 50% { transform: translateY(-2px) scale(1.08) } }
 
 .hw-float    { animation: hw-float 3.4s ease-in-out infinite }
 .hw-blob     { animation: hw-blob 12s ease-in-out infinite }
 .hw-blob-2   { animation: hw-blob 15s ease-in-out infinite reverse }
 .hw-gradient { background-size: 200% 100%; animation: hw-gradient 5s ease-in-out infinite }
+.hw-halo     { animation: hw-halo 2.6s ease-out infinite }
+.hw-badge    { animation: hw-badge 2.8s ease-in-out infinite }
 
 @media (prefers-reduced-motion: reduce) {
-  .hw-float, .hw-blob, .hw-blob-2, .hw-gradient { animation: none !important }
+  .hw-float, .hw-blob, .hw-blob-2, .hw-gradient, .hw-halo, .hw-badge { animation: none !important }
 }
 `
 
@@ -109,13 +162,73 @@ function Reveal({ children, delay = 0, className = '' }) {
 }
 
 /* ------------------------------------------------------------------ */
+/* Premium icon tile                                                   */
+/* glow + pulsing halo + glossy gradient tile + floating corner badge  */
+/* ------------------------------------------------------------------ */
+function IconTile({ step, index }) {
+  const Icon = step.icon
+  const Badge = step.badge
+
+  return (
+    <span className="relative inline-grid h-14 w-14 place-items-center transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:transform-none sm:h-16 sm:w-16">
+      {/* soft colored glow behind the tile */}
+      <span
+        className={`pointer-events-none absolute inset-1 rounded-2xl opacity-40 blur-xl transition-opacity duration-300 group-hover:opacity-75 ${step.glow}`}
+        aria-hidden="true"
+      />
+
+      {/* pulsing halo ring */}
+      <span
+        className={`hw-halo pointer-events-none absolute inset-0 rounded-2xl ${step.glow}`}
+        style={{ animationDelay: `${index * 0.5}s` }}
+        aria-hidden="true"
+      />
+
+      {/* glossy gradient tile */}
+      <span
+        className={`relative grid h-full w-full place-items-center overflow-hidden rounded-2xl bg-gradient-to-br text-white shadow-lg ring-1 ring-white/50 ${step.gradient}`}
+      >
+        {/* top glass highlight */}
+        <span
+          className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/40 to-transparent"
+          aria-hidden="true"
+        />
+        {/* inner border for depth */}
+        <span
+          className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/25"
+          aria-hidden="true"
+        />
+        {/* shine sweep on hover */}
+        <span
+          className="pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/60 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[420%] motion-reduce:hidden"
+          aria-hidden="true"
+        />
+
+        {/* main icon */}
+        <span className="hw-float relative inline-flex" style={{ animationDelay: `${index * 0.4}s` }}>
+          <Icon size={28} strokeWidth={1.9} className="drop-shadow-[0_2px_4px_rgba(0,0,0,0.25)]" aria-hidden="true" />
+        </span>
+      </span>
+
+      {/* floating corner badge (secondary icon) */}
+      <span
+        className="hw-badge absolute -bottom-1.5 -right-1.5 grid h-6 w-6 place-items-center rounded-full bg-white shadow-md ring-2 ring-white"
+        style={{ animationDelay: `${index * 0.35 + 0.6}s` }}
+        aria-hidden="true"
+      >
+        <Badge size={12} strokeWidth={2.4} className={step.badgeText} />
+      </span>
+    </span>
+  )
+}
+
+/* ------------------------------------------------------------------ */
 /* Step card                                                           */
 /* Mobile (< sm): icon box on the LEFT, all text left-aligned beside   */
 /* it. sm and up: icon on top, like before.                            */
 /* ------------------------------------------------------------------ */
 function StepCard({ step, index, isLast }) {
   const [ref, inView] = useInView(0.15)
-  const Icon = step.icon
 
   return (
     <li
@@ -126,15 +239,15 @@ function StepCard({ step, index, isLast }) {
       }`}
     >
       <article className="relative flex h-full gap-4 overflow-hidden rounded-3xl border border-brand/10 bg-white p-4 text-left shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-brand/30 hover:shadow-xl hover:shadow-brand/10 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:flex-col sm:gap-0 sm:p-6">
+        {/* soft corner glow that picks up the step color on hover */}
+        <span
+          className={`pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-20 ${step.glow}`}
+          aria-hidden="true"
+        />
+
         {/* Icon box (+ step number on sm and up) */}
         <div className="shrink-0 sm:flex sm:items-start sm:justify-between sm:gap-3">
-          <span
-            className={`grid h-14 w-14 place-items-center rounded-2xl shadow-sm ring-1 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:transform-none sm:h-16 sm:w-16 ${step.color}`}
-          >
-            <span className="hw-float inline-flex" style={{ animationDelay: `${index * 0.4}s` }}>
-              <Icon size={27} strokeWidth={1.9} aria-hidden="true" />
-            </span>
-          </span>
+          <IconTile step={step} index={index} />
 
           {/* Step number: pinned top-right on mobile, in the header row on sm+ */}
           <span
@@ -146,7 +259,7 @@ function StepCard({ step, index, isLast }) {
         </div>
 
         {/* Text block */}
-        <div className="flex min-w-0 flex-1 flex-col pr-10 sm:pr-0">
+        <div className="relative flex min-w-0 flex-1 flex-col pr-10 sm:pr-0">
           <span className="w-fit rounded-full bg-brand-light px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-brand-dark sm:mt-5">
             {step.tag}
           </span>

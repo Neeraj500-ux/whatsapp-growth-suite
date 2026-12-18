@@ -117,7 +117,7 @@ const css = `
 @keyframes hr-name { 0% { background-position: 0% 50% } 100% { background-position: 200% 50% } }
 
 /* Mobile heading: exactly 2 lines. !important so global h1 styles can't override it */
-h1.hr-h1 { font-size: clamp(20px, 7vw, 34px) !important; line-height: 1.2 !important; }
+h1.hr-h1 { font-size: clamp(20px, 7.4vw, 37px) !important; line-height: 1.2 !important; }
 h1.hr-h1 .hr-l { display: block; white-space: nowrap; }
 @media (min-width: 640px) {
   h1.hr-h1 { font-size: 3rem !important; line-height: 1.12 !important; }
@@ -495,7 +495,7 @@ export default function Hero() {
             <button
               type="button"
               onClick={openLeadForm}
-              className="group relative inline-flex min-h-[46px] w-full items-center justify-center gap-3 overflow-hidden rounded-full bg-gradient-to-r from-brand-dark via-brand to-brand-dark bg-[length:200%_100%] py-2.5 pl-7 pr-3 text-[15px] font-extrabold text-white shadow-lg shadow-brand/30 transition-all duration-500 hover:-translate-y-0.5 hover:bg-right hover:shadow-xl hover:shadow-brand/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand active:translate-y-0 sm:min-h-[48px] sm:w-auto sm:py-3.5 sm:pr-3.5 sm:text-base"
+              className="group relative inline-flex min-h-[46px] w-full items-center justify-center gap-3 overflow-hidden rounded-full bg-gradient-to-r from-brand-dark via-brand to-brand-dark bg-[length:200%_100%] py-2.5 pl-7 pr-3 text-base font-extrabold text-white shadow-lg shadow-brand/30 transition-all duration-500 hover:-translate-y-0.5 hover:bg-right hover:shadow-xl hover:shadow-brand/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand active:translate-y-0 sm:min-h-[48px] sm:w-auto sm:py-3.5 sm:pr-3.5 sm:text-[17px]"
             >
               {/* shine sweep */}
               <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 group-hover:translate-x-full" />

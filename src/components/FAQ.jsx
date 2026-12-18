@@ -242,47 +242,49 @@ export default function FAQ() {
             </span>
           </Reveal>
 
-          <Reveal delay={80}>
-            <span className="relative mx-auto mt-5 inline-flex lg:mx-0">
-              <span
-                className="fq-ping absolute inset-0 rounded-2xl bg-brand/30"
-                aria-hidden="true"
-              />
-              <span className="fq-float relative grid h-14 w-14 place-items-center rounded-2xl bg-brand-light text-brand shadow-sm ring-1 ring-brand/10 sm:h-16 sm:w-16">
-                <MessageCircleQuestion size={30} aria-hidden="true" />
-              </span>
-            </span>
-          </Reveal>
-
-          <Reveal delay={160}>
-            <h2 className="mt-4 text-[clamp(1.4rem,6vw,2.25rem)] font-extrabold leading-[1.2] text-ink">
-              <span className="block whitespace-nowrap">Frequently Asked</span>
-
-              <span className="relative mt-1 inline-block whitespace-nowrap pb-3 sm:pb-4">
-                <span className="fq-gradient inline-block bg-gradient-to-r from-orange-500 via-amber-400 to-orange-500 bg-clip-text pb-1 leading-[1.3] text-transparent">
-                  Questions.
-                </span>
-
-                <svg
-                  viewBox="0 0 300 12"
-                  preserveAspectRatio="none"
-                  className={`absolute bottom-0 left-0 h-2 w-full origin-left overflow-visible transition-transform duration-700 ease-out motion-reduce:scale-x-100 motion-reduce:transition-none sm:h-2.5 ${
-                    headingInView ? 'scale-x-100 delay-500' : 'scale-x-0'
-                  }`}
+          <div className="mt-5 flex items-center justify-center gap-3 text-center sm:mt-0 sm:block lg:text-left">
+            <Reveal delay={80} className="shrink-0">
+              <span className="relative mx-auto flex sm:mt-5 sm:inline-flex lg:mx-0">
+                <span
+                  className="fq-ping absolute inset-0 rounded-xl bg-brand/30 sm:rounded-2xl"
                   aria-hidden="true"
-                >
-                  <path
-                    d="M2 8 Q75 0 150 6 T298 4"
-                    fill="none"
-                    stroke="rgb(250 204 21)"
-                    strokeWidth="4"
-                    strokeLinecap="round"
-                    vectorEffect="non-scaling-stroke"
-                  />
-                </svg>
+                />
+                <span className="fq-float relative grid h-9 w-9 place-items-center rounded-xl bg-brand-light text-brand shadow-sm ring-1 ring-brand/10 sm:h-16 sm:w-16 sm:rounded-2xl">
+                  <MessageCircleQuestion className="h-5 w-5 sm:h-[30px] sm:w-[30px]" aria-hidden="true" />
+                </span>
               </span>
-            </h2>
-          </Reveal>
+            </Reveal>
+
+            <Reveal delay={160}>
+              <h2 className="whitespace-nowrap text-[clamp(0.9375rem,6.7vw_-_6px,2.25rem)] font-extrabold leading-[1.2] text-ink sm:mt-4 sm:whitespace-normal sm:text-4xl sm:leading-[1.2]">
+                <span className="sm:block">Frequently Asked{' '}</span>
+
+                <span className="relative inline-block whitespace-nowrap sm:mt-1 sm:pb-4">
+                  <span className="fq-gradient inline-block bg-gradient-to-r from-orange-500 via-amber-400 to-orange-500 bg-clip-text leading-[1.3] text-transparent sm:pb-1">
+                    Questions.
+                  </span>
+
+                  <svg
+                    viewBox="0 0 300 12"
+                    preserveAspectRatio="none"
+                    className={`absolute -bottom-1.5 left-0 h-1.5 w-full origin-left overflow-visible transition-transform duration-700 ease-out motion-reduce:scale-x-100 motion-reduce:transition-none sm:bottom-0 sm:h-2.5 ${
+                      headingInView ? 'scale-x-100 delay-500' : 'scale-x-0'
+                    }`}
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M2 8 Q75 0 150 6 T298 4"
+                      fill="none"
+                      stroke="rgb(250 204 21)"
+                      strokeWidth="4"
+                      strokeLinecap="round"
+                      vectorEffect="non-scaling-stroke"
+                    />
+                  </svg>
+                </span>
+              </h2>
+            </Reveal>
+          </div>
 
           <Reveal delay={240}>
             <p className="font-bold mx-auto mt-3 max-w-md text-base leading-relaxed text-ink/75 sm:text-[19px] lg:mx-0">
