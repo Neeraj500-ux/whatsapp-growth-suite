@@ -1,3 +1,5 @@
+import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import {
   ArrowUp,
   ArrowUpRight,
@@ -6,6 +8,7 @@ import {
   Mail,
   MessageCircle,
   Phone,
+  X,
 } from 'lucide-react'
 import Logo from './Logo'
 import Robot from './Robot'
@@ -23,6 +26,60 @@ const links = [
 /* Replace with your real details */
 const EMAIL = 'crewcreative98@gmail.com'
 const PHONE_HREF = `tel:${PHONE.replace(/\s/g, '')}`
+
+/* ===== Legal content: check these against how your business really works ===== */
+const LAST_UPDATED = '22 December 2026'
+
+const POLICIES = {
+  privacy: {
+    title: 'Privacy Policy',
+    intro: 'This policy explains what information Crewflow collects and how we use it.',
+    sections: [
+      ['Information we collect', 'We collect your name, business name, email, phone number and billing details. When you use Crewflow, we also process contacts, messages and usage data needed to run the service.'],
+      ['How we use it', 'We use your information to provide and improve the service, send automated replies you set up, handle billing, give support and keep accounts secure.'],
+      ['Sharing', 'We do not sell your personal data. We share it only with providers needed to run the service (such as hosting, payments and WhatsApp/Meta), or when the law requires it.'],
+      ['Your customers’ data', 'You are responsible for getting consent from the people you message and for following WhatsApp’s policies.'],
+      ['Storage and security', 'We take reasonable steps to protect your data and keep it only as long as needed for the service or legal duties. No online system is completely secure.'],
+      ['Your rights', 'You can ask us to access, correct or delete your data by writing to us.'],
+    ],
+  },
+  terms: {
+    title: 'Terms & Conditions',
+    intro: 'By using Crewflow, you agree to these terms.',
+    sections: [
+      ['Our service', 'Crewflow provides tools to automate WhatsApp conversations, capture leads and manage sales. Features may change as we improve the product.'],
+      ['Your account', 'Give accurate details, keep your login safe and tell us if you notice unauthorised use. You are responsible for activity on your account.'],
+      ['Acceptable use', 'Do not send spam, unlawful, harmful or misleading messages. You must follow WhatsApp’s terms and message only people who have agreed to hear from you.'],
+      ['Payments', 'Paid plans are billed in advance at the price shown when you buy. Third-party charges, such as WhatsApp conversation fees, may apply separately.'],
+      ['Suspension', 'We may suspend or close accounts that break these terms.'],
+      ['Liability', 'We are not responsible for outages or restrictions caused by WhatsApp, Meta or other third parties. To the extent the law allows, our liability is limited to the amount you paid us in the last 3 months.'],
+      ['Changes', 'We may update these terms. Continuing to use Crewflow means you accept the updated version.'],
+    ],
+  },
+  refund: {
+    title: 'No Refund Policy',
+    intro: 'All payments made to us are final and non-refundable, except where required by applicable law.',
+    hideContactLine: true,
+    sections: [
+      ['No Refunds', 'We do not offer refunds for any subscription, service, renewal, setup fee, customisation, or third-party charges.'],
+      ['Subscription Cancellation', 'You may cancel your subscription at any time. Your service will remain active until the end of your current paid billing period. No refunds or credits will be issued for unused subscription periods.'],
+      [
+        'Non-Refundable Payments',
+        'All payments are non-refundable, including:',
+        [
+          'New subscriptions and renewal payments.',
+          'Setup and customisation charges.',
+          'WhatsApp API and messaging charges.',
+          'AI credits and third-party service charges.',
+          'Unused or partially used services.',
+          'Cancelled subscriptions.',
+        ],
+      ],
+      ['Policy Acceptance', 'By purchasing any subscription or service, you acknowledge and agree to our No Refund Policy.'],
+      ['Contact Us', 'For any billing or subscription-related questions, please contact us:', [`Email: ${EMAIL}`, 'Phone: +91 87438 58763']],
+    ],
+  },
+}
 
 /* Floating chat icons: [left %, size px, duration s, delay s, icon] */
 const bubbles = [
@@ -46,6 +103,7 @@ const css = `
 @keyframes ft-line   { 0% { background-position: 0% 50% } 100% { background-position: 200% 50% } }
 @keyframes ft-wiggle { 0%,70%,100% { transform: rotate(0) } 76% { transform: rotate(-12deg) } 82% { transform: rotate(10deg) } 88% { transform: rotate(-8deg) } 94% { transform: rotate(5deg) } }
 @keyframes ft-name   { 0% { background-position: 0% 50% } 100% { background-position: 200% 50% } }
+@keyframes ft-pop    { from { opacity: 0; transform: translateY(16px) scale(.97) } to { opacity: 1; transform: none } }
 
 .ft-bubble { animation: ft-rise linear infinite }
 .ft-q      { animation: ft-q 9s ease-in-out infinite }
@@ -56,6 +114,7 @@ const css = `
 .ft-bob    { animation: ft-bob 2.4s ease-in-out infinite }
 .ft-line   { background-size: 200% 100%; animation: ft-line 4s linear infinite }
 .ft-wiggle { animation: ft-wiggle 4s ease-in-out infinite }
+.ft-pop    { animation: ft-pop .25s ease-out }
 
 /* Big brand name: soft white with a slow orange glint, fading out at the bottom */
 .ft-name {
@@ -71,7 +130,7 @@ const css = `
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ft-bubble, .ft-q, .ft-typing, .ft-dot, .ft-ping, .ft-bob, .ft-line, .ft-wiggle, .ft-name { animation: none !important }
+  .ft-bubble, .ft-q, .ft-typing, .ft-dot, .ft-ping, .ft-bob, .ft-line, .ft-wiggle, .ft-name, .ft-pop { animation: none !important }
   .ft-bubble, .ft-ping, .ft-typing { display: none }
   .ft-reply { animation: none !important; opacity: 1 !important }
 }
@@ -80,6 +139,101 @@ const css = `
 function scrollToTop() {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   window.scrollTo({ top: 0, left: 0, behavior: reduce ? 'auto' : 'smooth' })
+}
+
+/* Hook: open/close state, Esc key, scroll lock and focus return */
+function usePolicyPopup() {
+  const [openKey, setOpenKey] = useState(null)
+  const lastFocus = useRef(null)
+
+  const open = (key) => {
+    lastFocus.current = document.activeElement
+    setOpenKey(key)
+  }
+  const close = () => setOpenKey(null)
+
+  useEffect(() => {
+    if (!openKey) return
+    const onKey = (e) => e.key === 'Escape' && setOpenKey(null)
+    const oldOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = oldOverflow
+      window.removeEventListener('keydown', onKey)
+      lastFocus.current?.focus()
+    }
+  }, [openKey])
+
+  return { openKey, open, close }
+}
+
+function PolicyModal({ policy, onClose }) {
+  const closeRef = useRef(null)
+
+  useEffect(() => {
+    closeRef.current?.focus()
+  }, [])
+
+  return createPortal(
+    <div
+      className="fixed inset-0 z-[9999] flex items-end justify-center bg-black/60 backdrop-blur-sm sm:items-center sm:p-4"
+      onClick={onClose}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="policy-title"
+        onClick={(e) => e.stopPropagation()}
+        className="ft-pop flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-3xl bg-white text-[#1f1535] shadow-2xl supports-[height:100dvh]:max-h-[85dvh] sm:rounded-3xl"
+      >
+        <div className="flex items-center justify-between gap-4 bg-[#1a0a3d] px-5 py-4 text-white">
+          <div>
+            <h2 id="policy-title" className="text-lg font-extrabold text-white">
+              {policy.title}
+            </h2>
+            <p className="text-xs text-white/70">Last updated: {LAST_UPDATED}</p>
+          </div>
+          <button
+            ref={closeRef}
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/10 transition hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300"
+          >
+            <X size={18} />
+          </button>
+        </div>
+
+        <div tabIndex={0} className="min-h-0 overflow-y-auto overscroll-contain px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] pt-5 text-sm leading-relaxed">
+          <p>{policy.intro}</p>
+          {policy.sections.map(([heading, text, items]) => (
+            <section key={heading} className="mt-5">
+              <h3 className="font-extrabold">{heading}</h3>
+              <p className="mt-1 text-[#1f1535]/80">{text}</p>
+              {items && (
+                <ul className="mt-2 list-disc space-y-1 break-words pl-5 text-[#1f1535]/80">
+                  {items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          ))}
+          {!policy.hideContactLine && (
+            <p className="mt-6 border-t border-black/10 pt-4">
+              Questions? Email{' '}
+              <a href={`mailto:${EMAIL}`} className="break-all font-bold underline">
+                {EMAIL}
+              </a>{' '}
+              or call {PHONE}.
+            </p>
+          )}
+        </div>
+      </div>
+    </div>,
+    document.body,
+  )
 }
 
 /* Looping mini conversation: question -> typing dots -> auto reply.
@@ -147,6 +301,8 @@ function ContactRow({ icon: Icon, href, children }) {
 }
 
 export default function Footer() {
+  const { openKey, open, close } = usePolicyPopup()
+
   return (
     <footer className="relative mt-4 overflow-hidden rounded-t-[2rem] bg-gradient-to-br from-[#1a0a3d] via-[#2a1060] to-[#1a0a3d] text-white sm:rounded-t-[3rem]">
       <style>{css}</style>
@@ -264,14 +420,29 @@ export default function Footer() {
 
         {/* ===== Bottom bar ===== */}
         <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-5 md:flex-row">
-          <p className="order-2 text-center text-xs text-white/60 md:order-1">
+          <p className="order-3 text-center text-xs text-white/60 md:order-1">
             © {new Date().getFullYear()} Crewflow. All rights reserved.
           </p>
+
+          {/* ===== Policy links (open popup) ===== */}
+          <div className="order-2 flex flex-wrap justify-center gap-x-5">
+            {Object.entries(POLICIES).map(([key, { title }]) => (
+              <button
+                key={key}
+                type="button"
+                onClick={() => open(key)}
+                aria-haspopup="dialog"
+                className="min-h-[44px] text-xs font-semibold text-white/70 underline-offset-4 transition hover:text-amber-300 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300"
+              >
+                {title}
+              </button>
+            ))}
+          </div>
 
           <button
             type="button"
             onClick={scrollToTop}
-            className="group order-1 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-gradient-to-r from-orange-500 to-amber-400 px-5 text-xs font-extrabold text-white shadow-lg shadow-orange-500/30 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:transform-none md:order-2"
+            className="group order-1 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-gradient-to-r from-orange-500 to-amber-400 px-5 text-xs font-extrabold text-white shadow-lg shadow-orange-500/30 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:transform-none md:order-3"
           >
             Back to top
             <span className="ft-bob grid h-6 w-6 place-items-center rounded-full bg-white text-orange-500">
@@ -290,6 +461,8 @@ export default function Footer() {
           Crewflow
         </p>
       </div>
+
+      {openKey && <PolicyModal policy={POLICIES[openKey]} onClose={close} />}
     </footer>
   )
 }
